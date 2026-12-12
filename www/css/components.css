@@ -548,12 +548,13 @@
 
 .stopwatch__dial {
   position: relative;
-  width: 148px;
-  height: 148px;
+  width: 170px;
+  height: 170px;
+  margin: 16px auto;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
 }
 
 .stopwatch[data-sw-state="running"] .stopwatch__dial {
@@ -561,21 +562,25 @@
 }
 
 .stopwatch__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   transform: rotate(-90deg);
+  pointer-events: none;
 }
 
 .stopwatch__ring-track {
   fill: var(--bg-card);
   stroke: var(--border-strong);
-  stroke-width: 8;
+  stroke-width: 7;
 }
 
 .stopwatch__ring-progress {
   fill: none;
   stroke: var(--color-primary);
-  stroke-width: 8;
+  stroke-width: 7;
   stroke-linecap: round;
   stroke-dasharray: 376.99;
   stroke-dashoffset: 376.99;
@@ -591,20 +596,21 @@
 }
 
 .stopwatch__readout {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 3px;
-  padding-top: 2px;
+  gap: 4px;
+  text-align: center;
 }
 
 .stopwatch__display {
   font-family: var(--font-mono);
-  font-size: 2.05rem;
+  font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--color-primary-dark);
 }
 
