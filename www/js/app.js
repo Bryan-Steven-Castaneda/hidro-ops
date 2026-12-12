@@ -24,7 +24,9 @@
     swRunning: false,
     swElapsedMs: 0,
     swStartEpoch: 0,
-    swTimerId: null
+    swTimerId: null,
+    currentView: 'view-menu-ptap',
+    lastBackPressTime: 0
   };
 
   function $(id) {
@@ -65,7 +67,12 @@
     }
   }
 
+  function getMenuViewId() {
+    return state.mode === 'ptar' ? 'view-menu-ptar' : 'view-menu-ptap';
+  }
+
   function navigateTo(viewId) {
+    state.currentView = viewId;
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) {
       views[i].hidden = views[i].id !== viewId;
@@ -723,6 +730,39 @@
     });
   }
 
+  function registerCapacitorBackButton() {
+    var capApp = window.Capacitor &&
+      window.Capacitor.Plugins &&
+      window.Capacitor.Plugins.App;
+
+    if (!capApp || typeof capApp.addListener !== 'function') {
+      return;
+    }
+
+    capApp.addListener('backButton', function () {
+      var isMainMenu =
+        state.currentView === 'view-menu-ptap' ||
+        state.currentView === 'view-menu-ptar';
+
+      if (!isMainMenu) {
+        state.lastBackPressTime = 0;
+        navigateTo(getMenuViewId());
+        return;
+      }
+
+      var now = Date.now();
+      if (now - state.lastBackPressTime < 2000) {
+        if (typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+        }
+        return;
+      }
+
+      state.lastBackPressTime = now;
+      UI.showToast('Presiona atrás de nuevo para salir');
+    });
+  }
+
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', function () {
@@ -749,6 +789,7 @@
     setMode(prefs.mode, true);
     updateRecipeUnitAddons();
     recalcRecetario();
+    registerCapacitorBackButton();
     registerServiceWorker();
   }
 
