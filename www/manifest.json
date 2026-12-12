@@ -1,0 +1,12 @@
+{
+  "name": "HidroOps · Operación PTAP y PTAR",
+  "short_name": "HidroOps",
+  "description": "Calculadora y bitácora offline para operación de plantas de agua potable (PTAP) y residual (PTAR).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FA",
+  "theme_color": "#1E3A5F",
+  "lang": "es"
+}

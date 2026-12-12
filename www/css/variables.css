@@ -1,0 +1,77 @@
+/* ==========================================================================
+   HidroOps - Variables de Diseño y Temas (PTAP / PTAR)
+   Optimizado para Android antiguos e iOS (sin sombras complejas ni filtros)
+   ========================================================================== */
+
+:root {
+  /* Paleta base sobria y descansada */
+  --bg-main: #F4F7FA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EDF2F7;
+  --bg-input: #FFFFFF;
+  --border-color: #DCE4EC;
+  --border-strong: #CBD5E0;
+
+  /* Tipografía */
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Tema por defecto: Modo Agua Potable (PTAP) */
+  --color-primary: #2B6CB0;
+  --color-primary-dark: #1E3A5F;
+  --color-primary-soft: #EBF4FF;
+  --color-primary-border: #BFDBFE;
+  --header-bg: #1E3A5F;
+
+  /* Semáforo / Estados operativos */
+  --status-ok-text: #166534;
+  --status-ok-bg: #DCFCE7;
+  --status-ok-border: #86EFAC;
+
+  --status-low-text: #075985;
+  --status-low-bg: #E0F2FE;
+  --status-low-border: #7DD3FC;
+
+  --status-medium-text: #92400E;
+  --status-medium-bg: #FEF3C7;
+  --status-medium-border: #FCD34D;
+
+  --status-high-text: #9A3412;
+  --status-high-bg: #FFEDD5;
+  --status-high-border: #FDBA74;
+
+  --status-critical-text: #991B1B;
+  --status-critical-bg: #FEE2E2;
+  --status-critical-border: #FCA5A5;
+
+  /* Espaciado y dimensiones */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --header-height: 104px;
+  --tap-min: 46px;
+  --max-width: 720px;
+
+  /* Fuente nativa del sistema (cero descarga externa) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Tema Modo Agua Residual (PTAR) */
+body[data-mode="ptar"] {
+  --color-primary: #0D9488;
+  --color-primary-dark: #0F766E;
+  --color-primary-soft: #CCFBF1;
+  --color-primary-border: #99F6E4;
+  --header-bg: #0F766E;
+}

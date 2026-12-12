@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HidroOps">
+  <title>HidroOps · Operación PTAP y PTAR</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-mode="ptap">
+
+  <!-- Selector superior fijo para alternar entre PTAP y PTAR -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__top">
+        <div class="app-brand">
+          <span class="app-brand__title">HidroOps</span>
+          <span class="app-brand__badge">Offline</span>
+        </div>
+        <span class="app-header__status" id="header-mode-label">Agua Potable · PTAP</span>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Selector de planta">
+        <button type="button" class="mode-switch__btn is-active" data-mode-btn="ptap" aria-pressed="true">
+          PTAP · Agua Potable
+        </button>
+        <button type="button" class="mode-switch__btn" data-mode-btn="ptar" aria-pressed="false">
+          PTAR · Agua Residual
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ====================================================================
+         MENÚ MODO AGUA POTABLE (PTAP)
+         ==================================================================== -->
+    <section id="view-menu-ptap" class="view" aria-label="Menú Agua Potable">
+      <div class="mode-banner">
+        <h1 class="mode-banner__title">Planta de Tratamiento de Agua Potable (PTAP)</h1>
+        <p class="mode-banner__sub">Cálculos de campo, dosificación, calidad IRCA Res. 2115 y bitácora local.</p>
+      </div>
+
+      <div class="menu-grid">
+        <button type="button" class="menu-card" data-nav="view-aforo">
+          <span class="menu-card__icon" aria-hidden="true">Q</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Aforo Volumétrico</span>
+            <span class="menu-card__desc">Caudal en L/s, L/min y m³/h con cronómetro integrado.</span>
+            <span class="menu-card__tag">Módulo 1</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-dosificacion">
+          <span class="menu-card__icon" aria-hidden="true">D</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Dosificación Ramificada</span>
+            <span class="menu-card__desc">Estandarización a 1 L, inyección y perillas de bomba.</span>
+            <span class="menu-card__tag">Módulo 2 · 3 Pasos</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-recetario">
+          <span class="menu-card__icon" aria-hidden="true">R</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Recetario de Canecas</span>
+            <span class="menu-card__desc">Recetas propias, escalado, químico disponible y relleno %.</span>
+            <span class="menu-card__tag">Módulo 3</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-autonomia">
+          <span class="menu-card__icon" aria-hidden="true">T</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Autonomía de Tanques</span>
+            <span class="menu-card__desc">Horas restantes y hora exacta de agotamiento.</span>
+            <span class="menu-card__tag">Módulo 4</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-irca">
+          <span class="menu-card__icon" aria-hidden="true">%</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Índice IRCA e In Situ</span>
+            <span class="menu-card__desc">Resolución 2115, semáforo de riesgo, conductividad y °C.</span>
+            <span class="menu-card__tag">Módulo 5 · PTAP</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-historico-ptap">
+          <span class="menu-card__icon" aria-hidden="true">H</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Histórico Local PTAP</span>
+            <span class="menu-card__desc">Registros guardados y resumen rápido para copiar turno.</span>
+            <span class="menu-card__tag">Módulo 6 · PTAP</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MENÚ MODO AGUA RESIDUAL (PTAR)
+         ==================================================================== -->
+    <section id="view-menu-ptar" class="view" aria-label="Menú Agua Residual" hidden>
+      <div class="mode-banner">
+        <h1 class="mode-banner__title">Planta de Tratamiento de Agua Residual (PTAR)</h1>
+        <p class="mode-banner__sub">Control de proceso biológico, remoción, vertimiento y dosificación.</p>
+      </div>
+
+      <div class="menu-grid">
+        <button type="button" class="menu-card" data-nav="view-aforo">
+          <span class="menu-card__icon" aria-hidden="true">Q</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Aforo Volumétrico</span>
+            <span class="menu-card__desc">Caudal en L/s, L/min y m³/h con cronómetro integrado.</span>
+            <span class="menu-card__tag">Compartido</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-dosificacion">
+          <span class="menu-card__icon" aria-hidden="true">D</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Dosificación Ramificada</span>
+            <span class="menu-card__desc">Estandarización a 1 L, inyección y perillas de bomba.</span>
+            <span class="menu-card__tag">Compartido · 3 Pasos</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-recetario">
+          <span class="menu-card__icon" aria-hidden="true">R</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Recetario de Canecas</span>
+            <span class="menu-card__desc">Recetas propias, escalado, químico disponible y relleno %.</span>
+            <span class="menu-card__tag">Compartido</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-autonomia">
+          <span class="menu-card__icon" aria-hidden="true">T</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Autonomía de Tanques</span>
+            <span class="menu-card__desc">Horas restantes y hora exacta de agotamiento.</span>
+            <span class="menu-card__tag">Compartido</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-remocion">
+          <span class="menu-card__icon" aria-hidden="true">Δ</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Eficiencia de Remoción</span>
+            <span class="menu-card__desc">Porcentaje de remoción entre entrada y salida con barra visual.</span>
+            <span class="menu-card__tag">Específico 1 · PTAR</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-vertimiento">
+          <span class="menu-card__icon" aria-hidden="true">V</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Vertimiento y Proceso</span>
+            <span class="menu-card__desc">Cono Imhoff guiado, OD bioreactor/salida, DQO, TDS y pH.</span>
+            <span class="menu-card__tag">Específico 2 · PTAR</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-historico-ptar">
+          <span class="menu-card__icon" aria-hidden="true">H</span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Histórico Local PTAR</span>
+            <span class="menu-card__desc">Registros guardados de PTAR y resumen de turno.</span>
+            <span class="menu-card__tag">Específico 3 · PTAR</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO COMPARTIDO 1: AFORO VOLUMÉTRICO
+         ==================================================================== -->
+    <section id="view-aforo" class="view" aria-label="Aforo Volumétrico" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-aforo" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Aforo Volumétrico</h2>
+        <p class="module-subtitle">Medición directa de caudal por volumen y tiempo.</p>
+      </div>
+
+      <div id="formula-aforo" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmulas paso a paso</div>
+        <div class="formula-box__list">
+          <div>1. Convertir volumen a litros si se midió en mililitros:</div>
+          <code class="formula-code">V (L) = V (mL) / 1000</code>
+          <div>2. Calcular caudal base en litros por segundo:</div>
+          <code class="formula-code">Q (L/s) = V (L) / Tiempo (s)</code>
+          <div>3. Equivalencias operativas:</div>
+          <code class="formula-code">Q (L/min) = Q (L/s) × 60 | Q (m³/h) = Q (L/s) × 3.6</code>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="card stack-md">
+          <div>
+            <span class="field__label">Unidad de volumen</span>
+            <div class="segmented" role="group" aria-label="Unidad de volumen">
+              <button type="button" class="segmented__btn is-active" data-aforo-unit="L" aria-pressed="true">Litros (L)</button>
+              <button type="button" class="segmented__btn" data-aforo-unit="mL" aria-pressed="false">Mililitros (mL)</button>
+            </div>
+          </div>
+
+          <label class="field" for="aforo-volumen">
+            <span class="field__label">Cantidad recogida</span>
+            <span class="input-unit">
+              <input id="aforo-volumen" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 20">
+              <span class="input-unit__addon" id="aforo-unit-addon">L</span>
+            </span>
+          </label>
+
+          <div class="stopwatch">
+            <div class="stopwatch__top">
+              <span class="stopwatch__label">Cronómetro integrado</span>
+              <span id="aforo-stopwatch-display" class="stopwatch__display tabular-nums">00:00.0</span>
+            </div>
+            <div class="stopwatch__controls">
+              <button type="button" id="aforo-sw-start" class="btn btn--primary btn--sm">Iniciar</button>
+              <button type="button" id="aforo-sw-pause" class="btn btn--secondary btn--sm">Pausar</button>
+              <button type="button" id="aforo-sw-reset" class="btn btn--secondary btn--sm">Reiniciar</button>
+            </div>
+          </div>
+
+          <label class="field" for="aforo-tiempo">
+            <span class="field__label">
+              <span>Tiempo medido</span>
+              <span class="field__ref">Editable manualmente</span>
+            </span>
+            <span class="input-unit">
+              <input id="aforo-tiempo" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 4.5">
+              <span class="input-unit__addon">s</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="result-box">
+          <div class="result-box__label">Caudal Calculado</div>
+          <div id="aforo-res-ls" class="result-box__main tabular-nums">0.00 L/s</div>
+          <div class="result-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">Litros por minuto</span>
+              <span id="aforo-res-lmin" class="metric-chip__value tabular-nums">0.00 L/min</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Metros cúbicos / hora</span>
+              <span id="aforo-res-m3h" class="metric-chip__value tabular-nums">0.00 m³/h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <button type="button" id="btn-pasar-a-dosificacion" class="btn btn--primary btn--block">
+            Pasar caudal a dosificación →
+          </button>
+          <button type="button" id="btn-guardar-aforo" class="btn btn--outline btn--block">
+            Guardar aforo en histórico
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO COMPARTIDO 2: DOSIFICACIÓN RAMIFICADA EN 3 PASOS
+         ==================================================================== -->
+    <section id="view-dosificacion" class="view" aria-label="Dosificación Ramificada" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-dosificacion" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Dosificación Ramificada</h2>
+        <p class="module-subtitle">Usa los 3 pasos conectados o ingresa valores directo en cualquier paso.</p>
+      </div>
+
+      <div id="formula-dosificacion" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmulas paso a paso</div>
+        <div class="formula-box__list">
+          <div><strong>Paso A (Estandarización a 1000 mL):</strong></div>
+          <code class="formula-code">Dosis (mL/L) = (Químico aplicado mL × 1000) / Volumen muestra (mL)</code>
+          <div><strong>Paso B (Caudal de inyección):</strong></div>
+          <code class="formula-code">Inyección (mL/min) = Q (L/s) × 60 × Dosis (mL/L)</code>
+          <code class="formula-code">Inyección (L/h) = (Inyección mL/min × 60) / 1000</code>
+          <div><strong>Paso C (Perillas de bomba):</strong></div>
+          <code class="formula-code">% Bomba = (L/h requeridos / Capacidad máx. L/h) × 100</code>
+          <code class="formula-code">2 Perillas: (Carrera % / 100) × (Frecuencia % / 100) = % Bomba / 100 (ambas ≥ 20%)</code>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- PASO A -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Estandarización a 1000 mL</h3>
+            <span class="step-badge">Paso A</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="dosis-muestra-ml">
+              <span class="field__label">Volumen muestra</span>
+              <span class="input-unit">
+                <input id="dosis-muestra-ml" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 500">
+                <span class="input-unit__addon">mL</span>
+              </span>
+            </label>
+
+            <label class="field" for="dosis-quimico-ml">
+              <span class="field__label">Químico aplicado</span>
+              <span class="input-unit">
+                <input id="dosis-quimico-ml" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 1.5">
+                <span class="input-unit__addon">mL</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="row-between">
+              <div>
+                <div class="result-box__label">Dosis estandarizada (1 Litro)</div>
+                <div id="dosis-paso-a-res" class="result-box__main tabular-nums">0.00 mL/L</div>
+              </div>
+              <button type="button" id="btn-conectar-paso-a" class="btn btn--outline btn--sm">
+                Usar en Paso B ↓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO B -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Caudal de Inyección</h3>
+            <span class="step-badge">Paso B</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="dosis-caudal-ls">
+              <span class="field__label">Caudal planta</span>
+              <span class="input-unit">
+                <input id="dosis-caudal-ls" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 12.5">
+                <span class="input-unit__addon">L/s</span>
+              </span>
+            </label>
+
+            <label class="field" for="dosis-objetivo-mll">
+              <span class="field__label">Dosis por litro</span>
+              <span class="input-unit">
+                <input id="dosis-objetivo-mll" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 3.0">
+                <span class="input-unit__addon">mL/L</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="result-box__label">Inyección requerida</div>
+            <div class="result-metrics">
+              <div class="metric-chip">
+                <span class="metric-chip__label">Mililitros / minuto</span>
+                <span id="dosis-paso-b-mlmin" class="metric-chip__value tabular-nums">0.0 mL/min</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-chip__label">Litros / hora</span>
+                <span id="dosis-paso-b-lh" class="metric-chip__value tabular-nums">0.00 L/h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO C -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Perillas de Bomba Dosificadora</h3>
+            <span class="step-badge">Paso C</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="dosis-bomba-max-lh">
+              <span class="field__label">Capacidad máx. (100%)</span>
+              <span class="input-unit">
+                <input id="dosis-bomba-max-lh" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 10">
+                <span class="input-unit__addon">L/h</span>
+              </span>
+            </label>
+
+            <label class="field" for="dosis-inyeccion-lh">
+              <span class="field__label">Inyección requerida</span>
+              <span class="input-unit">
+                <input id="dosis-inyeccion-lh" type="number" inputmode="decimal" min="0" step="any" placeholder="Desde Paso B">
+                <span class="input-unit__addon">L/h</span>
+              </span>
+            </label>
+          </div>
+
+          <div>
+            <span class="field__label">Tipo de ajuste de bomba</span>
+            <div class="segmented" role="group" aria-label="Selector de perillas">
+              <button type="button" class="segmented__btn is-active" data-perillas-mode="1" aria-pressed="true">1 Perilla</button>
+              <button type="button" class="segmented__btn" data-perillas-mode="2" aria-pressed="false">2 Perillas</button>
+            </div>
+          </div>
+
+          <!-- Resultado 1 Perilla -->
+          <div id="dosis-panel-1p" class="result-box">
+            <div class="result-box__label">Ajuste directo (1 Perilla)</div>
+            <div id="dosis-res-1p" class="result-box__main tabular-nums">0.0 %</div>
+            <p id="dosis-nota-1p" class="result-box__sub">Ingresa capacidad de la bomba e inyección requerida.</p>
+          </div>
+
+          <!-- Resultado 2 Perillas -->
+          <div id="dosis-panel-2p" class="result-box" hidden>
+            <div class="result-box__label">3 Combinaciones seguras (ninguna &lt; 20%)</div>
+            <p id="dosis-res-2p-total" class="result-box__sub">Porcentaje efectivo requerido: 0.0 %</p>
+            <div id="dosis-combos-list" class="combo-list" style="margin-top: 10px;">
+              <div class="combo-item">
+                <span class="combo-item__title">Opción 1</span>
+                <span class="combo-item__values tabular-nums">Carrera — % × Frec. — %</span>
+              </div>
+              <div class="combo-item">
+                <span class="combo-item__title">Opción 2</span>
+                <span class="combo-item__values tabular-nums">Carrera — % × Frec. — %</span>
+              </div>
+              <div class="combo-item">
+                <span class="combo-item__title">Opción 3</span>
+                <span class="combo-item__values tabular-nums">Carrera — % × Frec. — %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-guardar-dosificacion" class="btn btn--outline btn--block">
+          Guardar cálculo de dosificación en histórico
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO COMPARTIDO 3: RECETARIO CONFIGURABLE DE CANECAS
+         ==================================================================== -->
+    <section id="view-recetario" class="view" aria-label="Recetario de Canecas" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-recetario" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Recetario de Canecas</h2>
+        <p class="module-subtitle">Crea tus recetas base y calcula preparaciones o rellenos sin alterar la concentración.</p>
+      </div>
+
+      <div id="formula-recetario" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmulas de preparación</div>
+        <div class="formula-box__list">
+          <div>1. <strong>Receta Base (Escalar a V₂):</strong></div>
+          <code class="formula-code">Químico nuevo = Químico base × (Volumen deseado L / Agua base L)</code>
+          <div>2. <strong>Tengo X Químico:</strong></div>
+          <code class="formula-code">Agua requerida (L) = X Químico × (Agua base L / Químico base)</code>
+          <div>3. <strong>Rellenar Caneca %:</strong></div>
+          <code class="formula-code">Faltante = (% gastado / 100) ó ((100 - % restante) / 100)</code>
+          <code class="formula-code">Agregar Químico = Químico base × Faltante | Agregar Agua = Agua base × Faltante</code>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- Configurar / Guardar receta -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Receta Activa</h3>
+            <span class="step-badge">Configurable</span>
+          </div>
+
+          <label class="field" for="receta-guardadas">
+            <span class="field__label">Cargar receta guardada</span>
+            <select id="receta-guardadas">
+              <option value="">-- Nueva receta --</option>
+            </select>
+          </label>
+
+          <label class="field" for="receta-nombre">
+            <span class="field__label">Nombre del químico</span>
+            <input id="receta-nombre" type="text" placeholder="Ej. Sulfato de Aluminio tipo A">
+          </label>
+
+          <div>
+            <span class="field__label">Estado físico del químico</span>
+            <div class="segmented" role="group" aria-label="Estado del químico">
+              <button type="button" class="segmented__btn is-active" data-receta-estado="solido" aria-pressed="true">Sólido (kg)</button>
+              <button type="button" class="segmented__btn" data-receta-estado="liquido" aria-pressed="false">Líquido (L)</button>
+            </div>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="receta-quimico">
+              <span class="field__label">Cantidad químico base</span>
+              <span class="input-unit">
+                <input id="receta-quimico" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 25">
+                <span class="input-unit__addon" id="receta-quimico-unit">kg</span>
+              </span>
+            </label>
+
+            <label class="field" for="receta-agua">
+              <span class="field__label">Litros de agua base</span>
+              <span class="input-unit">
+                <input id="receta-agua" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 200">
+                <span class="input-unit__addon">L</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="row-wrap">
+            <button type="button" id="btn-guardar-receta" class="btn btn--primary" style="flex: 1;">
+              Guardar receta
+            </button>
+            <button type="button" id="btn-eliminar-receta" class="btn btn--danger btn--sm" hidden>
+              Eliminar
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Pestañas funcionales -->
+        <div class="tabs" role="tablist" aria-label="Modos de recetario">
+          <button type="button" class="tabs__btn is-active" role="tab" aria-selected="true" data-receta-tab="tab-receta-base">
+            Receta Base
+          </button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-receta-tab="tab-tengo-quimico">
+            Tengo X Químico
+          </button>
+          <button type="button" class="tabs__btn" role="tab" aria-selected="false" data-receta-tab="tab-rellenar-caneca">
+            Rellenar Caneca %
+          </button>
+        </div>
+
+        <!-- Pestaña 1: Receta Base y escalado -->
+        <div id="tab-receta-base" class="card stack-md" role="tabpanel">
+          <h3 class="card__title">Ver y escalar a otro volumen</h3>
+
+          <label class="field" for="receta-escalar-litros">
+            <span class="field__label">
+              <span>Volumen de agua a preparar</span>
+              <span class="field__ref">Opcional para escalar</span>
+            </span>
+            <span class="input-unit">
+              <input id="receta-escalar-litros" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 500">
+              <span class="input-unit__addon">L</span>
+            </span>
+          </label>
+
+          <div class="result-box">
+            <div class="result-box__label">Preparación escalada</div>
+            <div id="receta-base-res" class="result-box__main tabular-nums">0.00 kg en 0 L</div>
+            <p id="receta-base-ratio" class="result-box__sub">Relación base: —</p>
+          </div>
+        </div>
+
+        <!-- Pestaña 2: Tengo X Químico -->
+        <div id="tab-tengo-quimico" class="card stack-md" role="tabpanel" hidden>
+          <h3 class="card__title">Calcular agua según químico disponible</h3>
+
+          <label class="field" for="receta-tengo-cantidad">
+            <span class="field__label">¿Cuánto químico te queda?</span>
+            <span class="input-unit">
+              <input id="receta-tengo-cantidad" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 8.5">
+              <span class="input-unit__addon" id="receta-tengo-unit">kg</span>
+            </span>
+          </label>
+
+          <div class="result-box">
+            <div class="result-box__label">Agua requerida (misma concentración)</div>
+            <div id="receta-tengo-res" class="result-box__main tabular-nums">0.0 L de agua</div>
+            <p id="receta-tengo-sub" class="result-box__sub">Ingresa cuánto químico tienes disponible.</p>
+          </div>
+        </div>
+
+        <!-- Pestaña 3: Rellenar Caneca % -->
+        <div id="tab-rellenar-caneca" class="card stack-md" role="tabpanel" hidden>
+          <h3 class="card__title">Completar caneca al 100%</h3>
+
+          <div>
+            <span class="field__label">¿Qué porcentaje vas a ingresar?</span>
+            <div class="segmented" role="group" aria-label="Tipo de porcentaje de caneca">
+              <button type="button" class="segmented__btn is-active" data-relleno-tipo="gastado" aria-pressed="true">% Se gastó</button>
+              <button type="button" class="segmented__btn" data-relleno-tipo="queda" aria-pressed="false">% Queda en caneca</button>
+            </div>
+          </div>
+
+          <label class="field" for="receta-relleno-pct">
+            <span class="field__label" id="receta-relleno-label">Porcentaje gastado de la caneca</span>
+            <span class="input-unit">
+              <input id="receta-relleno-pct" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Ej. 40">
+              <span class="input-unit__addon">%</span>
+            </span>
+          </label>
+
+          <div class="result-box">
+            <div class="result-box__label">Agregar para llevar al 100%</div>
+            <div class="result-metrics">
+              <div class="metric-chip">
+                <span class="metric-chip__label">Químico a agregar</span>
+                <span id="receta-relleno-quimico" class="metric-chip__value tabular-nums">0.00 kg</span>
+              </div>
+              <div class="metric-chip">
+                <span class="metric-chip__label">Agua a agregar</span>
+                <span id="receta-relleno-agua" class="metric-chip__value tabular-nums">0.0 L</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO COMPARTIDO 4: AUTONOMÍA DE TANQUES
+         ==================================================================== -->
+    <section id="view-autonomia" class="view" aria-label="Autonomía de Tanques" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-autonomia" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Autonomía de Tanques</h2>
+        <p class="module-subtitle">Estima cuántas horas quedan de solución y la hora exacta de agotamiento.</p>
+      </div>
+
+      <div id="formula-autonomia" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmulas paso a paso</div>
+        <div class="formula-box__list">
+          <div>1. Si ingresas nivel en porcentaje:</div>
+          <code class="formula-code">Litros disponibles = Capacidad total (L) × (% disponible / 100)</code>
+          <div>2. Calcular tiempo restante:</div>
+          <code class="formula-code">Horas restantes = Litros disponibles (L) / Gasto de bomba (L/h)</code>
+          <div>3. Hora exacta de agotamiento:</div>
+          <code class="formula-code">Hora final = Hora actual + Horas restantes</code>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="card stack-md">
+          <div>
+            <span class="field__label">Forma de ingresar el nivel</span>
+            <div class="segmented" role="group" aria-label="Modo de nivel del tanque">
+              <button type="button" class="segmented__btn is-active" data-autonomia-mode="litros" aria-pressed="true">Litros (L)</button>
+              <button type="button" class="segmented__btn" data-autonomia-mode="porcentaje" aria-pressed="false">Porcentaje (%)</button>
+            </div>
+          </div>
+
+          <div id="autonomia-panel-litros">
+            <label class="field" for="autonomia-litros">
+              <span class="field__label">Nivel disponible en tanque</span>
+              <span class="input-unit">
+                <input id="autonomia-litros" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 150">
+                <span class="input-unit__addon">L</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="autonomia-panel-pct" class="grid-2 grid-2--collapse" hidden>
+            <label class="field" for="autonomia-pct">
+              <span class="field__label">Nivel actual (%)</span>
+              <span class="input-unit">
+                <input id="autonomia-pct" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="Ej. 65">
+                <span class="input-unit__addon">%</span>
+              </span>
+            </label>
+
+            <label class="field" for="autonomia-capacidad">
+              <span class="field__label">Capacidad total</span>
+              <span class="input-unit">
+                <input id="autonomia-capacidad" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 500">
+                <span class="input-unit__addon">L</span>
+              </span>
+            </label>
+          </div>
+
+          <label class="field" for="autonomia-gasto">
+            <span class="field__label">Gasto de la bomba dosificadora</span>
+            <span class="input-unit">
+              <input id="autonomia-gasto" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 8.5">
+              <span class="input-unit__addon">L/h</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="result-box">
+          <div class="result-box__label">Autonomía estimada</div>
+          <div id="autonomia-horas" class="result-box__main tabular-nums">0 h 00 min</div>
+          <div class="result-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">Se agotará a las</span>
+              <span id="autonomia-hora-fin" class="metric-chip__value tabular-nums">--:--</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Volumen disponible</span>
+              <span id="autonomia-litros-disp" class="metric-chip__value tabular-nums">0.0 L</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-guardar-autonomia" class="btn btn--outline btn--block">
+          Guardar autonomía en histórico
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO 5 PTAP: ÍNDICE IRCA Y PARÁMETROS IN SITU (RES. 2115)
+         ==================================================================== -->
+    <section id="view-irca" class="view" aria-label="Índice IRCA Res. 2115" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-irca" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Índice IRCA e In Situ (Res. 2115)</h2>
+        <p class="module-subtitle">Ingresa únicamente los parámetros medidos hoy. Los campos vacíos no penalizan.</p>
+      </div>
+
+      <div id="formula-irca" class="formula-box" hidden>
+        <div class="formula-box__title">Cálculo IRCA · Resolución 2115 de 2007</div>
+        <div class="formula-box__list">
+          <code class="formula-code">IRCA (%) = (Σ Puntajes no conformes / Σ Puntajes analizados) × 100</code>
+          <div>Puntajes de riesgo y límites aceptables:</div>
+          <code class="formula-code">Turbiedad ≤ 2 UNT (15 pts) · Cloro Libre 0.3–2.0 mg/L (15 pts)
+Color ≤ 15 UPC (6 pts) · pH 6.5–9.0 (1.5 pts)
+Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
+          <div>Clasificación: 0–5% Sin riesgo · 5.1–14% Bajo · 14.1–35% Medio · 35.1–80% Alto · 80.1–100% Inviable.</div>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- Parámetros puntuables IRCA -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Parámetros IRCA</h3>
+            <span class="step-badge">Res. 2115</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="irca-turbiedad">
+              <span class="field__label">
+                <span>Turbiedad</span>
+                <span class="field__ref">≤ 2 UNT</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-turbiedad" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">UNT</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-cloro">
+              <span class="field__label">
+                <span>Cloro Residual Libre</span>
+                <span class="field__ref">0.3–2.0</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-cloro" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-color">
+              <span class="field__label">
+                <span>Color Aparente</span>
+                <span class="field__ref">≤ 15 UPC</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-color" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">UPC</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-ph">
+              <span class="field__label">
+                <span>pH</span>
+                <span class="field__ref">6.5–9.0</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-ph" type="number" inputmode="decimal" min="0" max="14" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">und</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-hierro">
+              <span class="field__label">
+                <span>Hierro Total</span>
+                <span class="field__ref">≤ 0.3</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-hierro" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-manganeso">
+              <span class="field__label">
+                <span>Manganeso</span>
+                <span class="field__ref">≤ 0.1</span>
+              </span>
+              <span class="input-unit">
+                <input id="irca-manganeso" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Controles In Situ -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Controles In Situ</h3>
+            <span class="card__subtitle">Registro de campo</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="irca-conductividad">
+              <span class="field__label">Conductividad</span>
+              <span class="input-unit">
+                <input id="irca-conductividad" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">µS/cm</span>
+              </span>
+            </label>
+
+            <label class="field" for="irca-temperatura">
+              <span class="field__label">Temperatura</span>
+              <span class="input-unit">
+                <input id="irca-temperatura" type="number" inputmode="decimal" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">°C</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Resultado IRCA + Semáforo -->
+        <div class="card stack-md" id="irca-result-card">
+          <div class="row-between">
+            <div>
+              <div class="result-box__label">Resultado IRCA parcial / diario</div>
+              <div id="irca-porcentaje" class="result-box__main tabular-nums">-- %</div>
+            </div>
+            <span id="irca-semaforo-badge" class="status-pill status-pill--ok">Sin datos</span>
+          </div>
+
+          <div class="risk-scale" aria-label="Semáforo de nivel de riesgo IRCA">
+            <div class="risk-scale__item" data-risk="ok">Sin riesgo<br>0–5%</div>
+            <div class="risk-scale__item" data-risk="low">Bajo<br>5.1–14%</div>
+            <div class="risk-scale__item" data-risk="medium">Medio<br>14.1–35%</div>
+            <div class="risk-scale__item" data-risk="high">Alto<br>35.1–80%</div>
+            <div class="risk-scale__item" data-risk="critical">Inviable<br>&gt; 80%</div>
+          </div>
+
+          <p id="irca-detalle" class="card__subtitle">
+            Ingresa al menos un parámetro IRCA para calcular el porcentaje de riesgo.
+          </p>
+        </div>
+
+        <button type="button" id="btn-guardar-irca" class="btn btn--primary btn--block">
+          Guardar registro en histórico PTAP
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO 6 PTAP: HISTÓRICO LOCAL PTAP
+         ==================================================================== -->
+    <section id="view-historico-ptap" class="view" aria-label="Histórico Local PTAP" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-historico-ptap" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Histórico Local PTAP</h2>
+        <p class="module-subtitle">Bitácora almacenada localmente en este dispositivo.</p>
+      </div>
+
+      <div id="formula-historico-ptap" class="formula-box" hidden>
+        <div class="formula-box__title">Uso de bitácora offline</div>
+        <div class="formula-box__list">
+          <div>Los cálculos guardados desde módulos PTAP permanecen en almacenamiento local aunque cierres la app sin internet.</div>
+          <div>Usa <strong>Copiar resumen de turno</strong> para pegarlo directo en WhatsApp o reporte de entrega.</div>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <div class="row-wrap">
+          <button type="button" id="btn-copiar-ptap" class="btn btn--primary" style="flex: 1;">
+            Copiar resumen de turno
+          </button>
+          <button type="button" id="btn-limpiar-ptap" class="btn btn--danger btn--sm">
+            Limpiar
+          </button>
+        </div>
+
+        <div id="historico-ptap-list" class="list-stack">
+          <div class="empty-state">
+            Aún no hay registros guardados en PTAP. Guarda un cálculo desde cualquier módulo.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO ESPECÍFICO 1 PTAR: EFICIENCIA DE REMOCIÓN
+         ==================================================================== -->
+    <section id="view-remocion" class="view" aria-label="Eficiencia de Remoción" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-remocion" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Eficiencia de Remoción</h2>
+        <p class="module-subtitle">Calculadora genérica para DQO, DBO₅, SST, Turbiedad o Sólidos.</p>
+      </div>
+
+      <div id="formula-remocion" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmula paso a paso</div>
+        <div class="formula-box__list">
+          <code class="formula-code">Remoción (%) = ((Valor Entrada - Valor Salida) / Valor Entrada) × 100</code>
+          <div>Referencia operativa: ≥ 80% Óptimo · 60%–79% Seguimiento · &lt; 60% Baja eficiencia.</div>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="card stack-md">
+          <label class="field" for="remocion-parametro">
+            <span class="field__label">
+              <span>Parámetro evaluado</span>
+              <span class="field__ref">Opcional</span>
+            </span>
+            <input id="remocion-parametro" type="text" placeholder="Ej. DQO, DBO5, SST">
+          </label>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="remocion-entrada">
+              <span class="field__label">Valor Entrada</span>
+              <input id="remocion-entrada" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+            </label>
+
+            <label class="field" for="remocion-salida">
+              <span class="field__label">Valor Salida</span>
+              <input id="remocion-salida" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+            </label>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="row-between">
+            <div>
+              <div class="result-box__label">Porcentaje de Remoción</div>
+              <div id="remocion-pct" class="result-box__main tabular-nums">-- %</div>
+            </div>
+            <span id="remocion-estado" class="status-pill status-pill--ok">En espera</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="remocion-bar" class="progress-fill"></div>
+          </div>
+
+          <p id="remocion-detalle" class="result-box__sub" style="margin-top: 8px;">
+            Ingresa Valor Entrada y Valor Salida para calcular la eficiencia.
+          </p>
+        </div>
+
+        <button type="button" id="btn-guardar-remocion" class="btn btn--primary btn--block">
+          Guardar en histórico PTAR
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO ESPECÍFICO 2 PTAR: VERTIMIENTO Y PROCESO
+         ==================================================================== -->
+    <section id="view-vertimiento" class="view" aria-label="Vertimiento y Proceso" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-vertimiento" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Vertimiento y Proceso</h2>
+        <p class="module-subtitle">Cono Imhoff guiado, control de oxígeno disuelto y fisicoquímicos.</p>
+      </div>
+
+      <div id="formula-vertimiento" class="formula-box" hidden>
+        <div class="formula-box__title">Guía técnica de lectura</div>
+        <div class="formula-box__list">
+          <div><strong>Cono Imhoff:</strong> mide sólidos sedimentables en mL/L tras exactamente 60 minutos de reposo.</div>
+          <div><strong>OD Bioreactor:</strong> típicamente 1.5 – 3.0 mg/L en lodos activados para mantener biomasa aerobia.</div>
+          <div><strong>OD Salida:</strong> verifica aireación suficiente antes de descarga a cuerpo receptor.</div>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- Cono Imhoff -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Prueba Guiada · Cono Imhoff</h3>
+            <span class="step-badge">60 min</span>
+          </div>
+
+          <ol class="imhoff-steps">
+            <li class="imhoff-step">
+              <span class="imhoff-step__num">1</span>
+              <span class="imhoff-step__text">Llenar 1000 mL</span>
+            </li>
+            <li class="imhoff-step">
+              <span class="imhoff-step__num">2</span>
+              <span class="imhoff-step__text">Reposar 45 min</span>
+            </li>
+            <li class="imhoff-step">
+              <span class="imhoff-step__num">3</span>
+              <span class="imhoff-step__text">Girar suavemente para despegar paredes</span>
+            </li>
+            <li class="imhoff-step">
+              <span class="imhoff-step__num">4</span>
+              <span class="imhoff-step__text">Leer a los 60 min</span>
+            </li>
+          </ol>
+
+          <label class="field" for="vert-imhoff">
+            <span class="field__label">Lectura Cono Imhoff (Sólidos sedimentables)</span>
+            <span class="input-unit">
+              <input id="vert-imhoff" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+              <span class="input-unit__addon">mL/L</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Control de Oxígeno Disuelto -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Control de Oxígeno Disuelto (OD)</h3>
+            <span class="card__subtitle">Bioreactor vs Salida</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="vert-od-bioreactor">
+              <span class="field__label">OD en Bioreactor</span>
+              <span class="input-unit">
+                <input id="vert-od-bioreactor" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+
+            <label class="field" for="vert-od-salida">
+              <span class="field__label">OD en Salida</span>
+              <span class="input-unit">
+                <input id="vert-od-salida" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Parámetros fisicoquímicos -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Parámetros Fisicoquímicos</h3>
+            <span class="card__subtitle">Vertimiento</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="vert-dqo">
+              <span class="field__label">DQO salida</span>
+              <span class="input-unit">
+                <input id="vert-dqo" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+
+            <label class="field" for="vert-tds">
+              <span class="field__label">TDS (Sólidos Disueltos)</span>
+              <span class="input-unit">
+                <input id="vert-tds" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">mg/L</span>
+              </span>
+            </label>
+
+            <label class="field" for="vert-conductividad">
+              <span class="field__label">Conductividad</span>
+              <span class="input-unit">
+                <input id="vert-conductividad" type="number" inputmode="decimal" min="0" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">µS/cm</span>
+              </span>
+            </label>
+
+            <label class="field" for="vert-ph">
+              <span class="field__label">pH</span>
+              <span class="input-unit">
+                <input id="vert-ph" type="number" inputmode="decimal" min="0" max="14" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">und</span>
+              </span>
+            </label>
+
+            <label class="field" for="vert-temp">
+              <span class="field__label">Temperatura</span>
+              <span class="input-unit">
+                <input id="vert-temp" type="number" inputmode="decimal" step="any" placeholder="Vacío">
+                <span class="input-unit__addon">°C</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="btn-guardar-vertimiento" class="btn btn--primary btn--block">
+          Guardar control en histórico PTAR
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MÓDULO ESPECÍFICO 3 PTAR: HISTÓRICO LOCAL PTAR
+         ==================================================================== -->
+    <section id="view-historico-ptar" class="view" aria-label="Histórico Local PTAR" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-historico-ptar" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Histórico Local PTAR</h2>
+        <p class="module-subtitle">Bitácora de planta residual almacenada en este dispositivo.</p>
+      </div>
+
+      <div id="formula-historico-ptar" class="formula-box" hidden>
+        <div class="formula-box__title">Uso de bitácora offline</div>
+        <div class="formula-box__list">
+          <div>Aquí se guardan los registros de aforo, dosificación, autonomía, remoción y vertimiento realizados en modo PTAR.</div>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <div class="row-wrap">
+          <button type="button" id="btn-copiar-ptar" class="btn btn--primary" style="flex: 1;">
+            Copiar resumen de turno
+          </button>
+          <button type="button" id="btn-limpiar-ptar" class="btn btn--danger btn--sm">
+            Limpiar
+          </button>
+        </div>
+
+        <div id="historico-ptar-list" class="list-stack">
+          <div class="empty-state">
+            Aún no hay registros guardados en PTAR. Guarda un cálculo desde cualquier módulo.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/math-ptap.js"></script>
+  <script src="js/math-ptar.js"></script>
+  <script src="js/ui-render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
