@@ -15,7 +15,9 @@ var APP_ASSETS = [
   './js/math-ptap.js',
   './js/math-ptar.js',
   './js/ui-render.js',
-  './js/app.js'
+  './js/app.js',
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', function (event) {
