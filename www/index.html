@@ -1136,6 +1136,29 @@ Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
           </div>
         </div>
 
+        <!-- Tarjeta de Resultado Vertimiento y Proceso + Semáforo -->
+        <div class="card stack-md" id="ptar-vertimiento-resultado">
+          <div class="row-between">
+            <div>
+              <div class="result-box__label">Estado de Vertimiento y Proceso</div>
+              <div id="vert-estado-resumen" class="result-box__main tabular-nums">--</div>
+            </div>
+            <span id="vert-semaforo-badge" class="status-pill status-pill--ok">Sin datos</span>
+          </div>
+
+          <div class="risk-scale" style="grid-template-columns: repeat(3, minmax(0, 1fr));" aria-label="Semáforo de estado operativo de vertimiento">
+            <div class="risk-scale__item" data-risk="ok">Óptimo<br>En rango</div>
+            <div class="risk-scale__item" data-risk="medium">Aceptable<br>Precaución</div>
+            <div class="risk-scale__item" data-risk="critical">Alerta<br>Operativa / Norm.</div>
+          </div>
+
+          <div id="vert-lista-estados" class="stack-sm"></div>
+
+          <p id="vert-detalle" class="card__subtitle">
+            Ingresa al menos un parámetro de vertimiento o proceso para evaluar su estado en tiempo real.
+          </p>
+        </div>
+
         <button type="button" id="btn-guardar-vertimiento" class="btn btn--primary btn--block">
           Guardar control en histórico PTAR
         </button>

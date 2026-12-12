@@ -324,6 +324,88 @@
   }
 
   /* ------------------------------------------------------------------------
+     Vertimiento y Proceso (PTAR)
+     ------------------------------------------------------------------------ */
+  function renderVertimiento(res, temperatura) {
+    var elResumen = $('vert-estado-resumen');
+    var elBadge = $('vert-semaforo-badge');
+    var elLista = $('vert-lista-estados');
+    var elDetalle = $('vert-detalle');
+    var scaleItems = document.querySelectorAll('#ptar-vertimiento-resultado .risk-scale__item');
+
+    if (!elResumen || !elBadge || !elLista || !elDetalle) return;
+
+    for (var i = 0; i < scaleItems.length; i++) {
+      scaleItems[i].classList.remove('is-active');
+    }
+
+    var items = res && res.evaluados ? res.evaluados.slice() : [];
+    var tempRaw = temperatura !== undefined && temperatura !== null ? String(temperatura).trim() : '';
+    var tempNum = tempRaw === '' ? NaN : Number(tempRaw.replace(',', '.'));
+    if (!isNaN(tempNum) && isFinite(tempNum)) {
+      items.push({
+        parametro: 'Temperatura',
+        valor: tempNum + ' °C',
+        statusKey: 'ok',
+        mensaje: 'Registrado'
+      });
+    }
+
+    if (items.length === 0) {
+      elResumen.textContent = '--';
+      elBadge.textContent = 'Sin datos';
+      elBadge.className = 'status-pill status-pill--ok';
+      elLista.innerHTML = '';
+      elDetalle.textContent = 'Ingresa al menos un parámetro de vertimiento o proceso para evaluar su estado en tiempo real.';
+      return;
+    }
+
+    var statusLabels = {
+      ok: 'Óptimo',
+      medium: 'Aceptable',
+      critical: 'Alerta'
+    };
+
+    var generalKey = (res && res.estadoGeneral) || 'ok';
+    var generalLabel = statusLabels[generalKey] || 'Óptimo';
+    var alertas = res && res.alertas ? res.alertas : [];
+
+    elResumen.textContent = alertas.length > 0
+      ? generalLabel + ' (' + alertas.length + (alertas.length === 1 ? ' aviso)' : ' avisos)')
+      : generalLabel;
+    elBadge.textContent = generalLabel;
+    elBadge.className = 'status-pill status-pill--' + generalKey;
+
+    for (var j = 0; j < scaleItems.length; j++) {
+      if (scaleItems[j].getAttribute('data-risk') === generalKey) {
+        scaleItems[j].classList.add('is-active');
+      }
+    }
+
+    var html = '';
+    for (var k = 0; k < items.length; k++) {
+      var item = items[k];
+      var key = item.statusKey || 'ok';
+      var pillText = statusLabels[key] || 'Óptimo';
+      html +=
+        '<div class="list-item">' +
+        '<div class="list-item__head">' +
+        '<span class="list-item__title">' + escapeHtml(item.parametro) + ' · <span class="tabular-nums">' + escapeHtml(item.valor) + '</span></span>' +
+        '<span class="status-pill status-pill--' + escapeHtml(key) + '">' + escapeHtml(pillText) + '</span>' +
+        '</div>' +
+        '<div class="list-item__meta">' + escapeHtml(item.mensaje) + '</div>' +
+        '</div>';
+    }
+    elLista.innerHTML = html;
+
+    if (alertas.length > 0) {
+      elDetalle.textContent = 'Alertas activas: ' + alertas.join(' · ') + '.';
+    } else {
+      elDetalle.textContent = 'Parámetros evaluados (' + items.length + ') dentro de condiciones operativas esperadas.';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Históricos Locales (PTAP / PTAR)
      ------------------------------------------------------------------------ */
   function renderHistoryList(mode, list) {
@@ -389,6 +471,7 @@
     renderAutonomia: renderAutonomia,
     renderIRCA: renderIRCA,
     renderRemocion: renderRemocion,
+    renderVertimiento: renderVertimiento,
     renderHistoryList: renderHistoryList,
     formatHistorySummaryText: formatHistorySummaryText
   };

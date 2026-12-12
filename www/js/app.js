@@ -339,6 +339,26 @@
     return res;
   }
 
+  function getVertimientoDatos() {
+    return {
+      ssed: $('vert-imhoff').value,
+      odBioreactor: $('vert-od-bioreactor').value,
+      odSalida: $('vert-od-salida').value,
+      dqo: $('vert-dqo').value,
+      tds: $('vert-tds').value,
+      conductividad: $('vert-conductividad').value,
+      ph: $('vert-ph').value,
+      temperatura: $('vert-temp').value
+    };
+  }
+
+  function recalcVertimiento() {
+    var datos = getVertimientoDatos();
+    var evalRes = MathPTAR.evaluarVertimiento(datos);
+    UI.renderVertimiento(evalRes, datos.temperatura);
+    return { datos: datos, evalRes: evalRes };
+  }
+
   /* ------------------------------------------------------------------------
      7. Históricos y Portapapeles
      ------------------------------------------------------------------------ */
@@ -713,19 +733,18 @@
     });
 
     // Vertimiento y Proceso (PTAR)
-    $('btn-guardar-vertimiento').addEventListener('click', function () {
-      var datos = {
-        ssed: $('vert-imhoff').value,
-        odBioreactor: $('vert-od-bioreactor').value,
-        odSalida: $('vert-od-salida').value,
-        dqo: $('vert-dqo').value,
-        tds: $('vert-tds').value,
-        conductividad: $('vert-conductividad').value,
-        ph: $('vert-ph').value,
-        temperatura: $('vert-temp').value
-      };
+    var vertIds = [
+      'vert-imhoff', 'vert-od-bioreactor', 'vert-od-salida', 'vert-dqo',
+      'vert-tds', 'vert-conductividad', 'vert-ph', 'vert-temp'
+    ];
+    for (var vi = 0; vi < vertIds.length; vi++) {
+      $(vertIds[vi]).addEventListener('input', recalcVertimiento);
+    }
 
-      var evalRes = MathPTAR.evaluarVertimiento(datos);
+    $('btn-guardar-vertimiento').addEventListener('click', function () {
+      var out = recalcVertimiento();
+      var datos = out.datos;
+      var evalRes = out.evalRes;
       var hasTemp = datos.temperatura !== '';
       if (!evalRes.valid && !hasTemp) {
         UI.showToast('Ingresa al menos un parámetro de vertimiento.');
