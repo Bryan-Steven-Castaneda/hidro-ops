@@ -228,16 +228,30 @@
             </span>
           </label>
 
-          <div class="stopwatch">
-            <div class="stopwatch__top">
+          <div id="aforo-stopwatch" class="stopwatch" data-sw-state="idle">
+            <div class="stopwatch__header">
               <span class="stopwatch__label">Cronómetro integrado</span>
-              <span id="aforo-stopwatch-display" class="stopwatch__display tabular-nums">00:00.0</span>
+              <span id="aforo-sw-status" class="stopwatch__badge">Listo</span>
             </div>
-            <div class="stopwatch__controls">
-              <button type="button" id="aforo-sw-start" class="btn btn--primary btn--sm">Iniciar</button>
-              <button type="button" id="aforo-sw-pause" class="btn btn--secondary btn--sm">Pausar</button>
-              <button type="button" id="aforo-sw-reset" class="btn btn--secondary btn--sm">Reiniciar</button>
+
+            <div class="stopwatch__dial">
+              <svg class="stopwatch__ring" viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="stopwatch__ring-track" cx="70" cy="70" r="60"></circle>
+                <circle id="aforo-sw-progress" class="stopwatch__ring-progress" cx="70" cy="70" r="60"></circle>
+              </svg>
+              <div class="stopwatch__readout">
+                <span id="aforo-stopwatch-display" class="stopwatch__display tabular-nums">00.0</span>
+                <span class="stopwatch__unit">s</span>
+              </div>
             </div>
+
+            <button type="button" id="aforo-sw-btn" class="stopwatch__btn">
+              ▶ INICIAR AFORO
+            </button>
+
+            <button type="button" id="aforo-sw-resume" class="stopwatch__resume" hidden>
+              Reanudar sin borrar
+            </button>
           </div>
 
           <label class="field" for="aforo-tiempo">

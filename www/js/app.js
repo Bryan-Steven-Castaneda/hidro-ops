@@ -21,10 +21,10 @@
     autonomiaMode: 'litros',
     selectedRecipeId: '',
     lastAforoLs: 0,
-    swRunning: false,
-    swElapsedMs: 0,
-    swStartEpoch: 0,
-    swTimerId: null,
+    swByMode: {
+      ptap: { running: false, elapsedMs: 0, startEpoch: 0, timerId: null },
+      ptar: { running: false, elapsedMs: 0, startEpoch: 0, timerId: null }
+    },
     currentView: 'view-menu-ptap',
     hasModuleHistory: false,
     lastBackPressTime: 0
@@ -60,6 +60,7 @@
     }
 
     Storage.savePrefs({ mode: state.mode });
+    syncStopwatchOnModeSwitch();
     refreshRecipesUI();
     refreshHistoryUI();
 
@@ -141,65 +142,157 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Aforo Volumétrico y Cronómetro Integrado
+     2. Aforo Volumétrico y Cronómetro Integrado (1 botón por modo PTAP/PTAR)
      ------------------------------------------------------------------------ */
-  function formatStopwatch(ms) {
-    var totalTenths = Math.floor(ms / 100);
-    var tenths = totalTenths % 10;
-    var totalSec = Math.floor(totalTenths / 10);
-    var secs = totalSec % 60;
-    var mins = Math.floor(totalSec / 60);
-    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-    return pad(mins) + ':' + pad(secs) + '.' + tenths;
+  var SW_RING_CIRCUMFERENCE = 2 * Math.PI * 60;
+
+  function getSw(mode) {
+    return state.swByMode[mode || state.mode];
   }
 
-  function updateStopwatchDisplay() {
+  function formatStopwatch(ms) {
+    var secs = Math.max(0, ms) / 1000;
+    return secs < 10 ? '0' + secs.toFixed(1) : secs.toFixed(1);
+  }
+
+  function getStopwatchStateName(sw) {
+    if (sw.running) return 'running';
+    if (sw.elapsedMs > 0) return 'stopped';
+    return 'idle';
+  }
+
+  function updateStopwatchUI() {
+    var sw = getSw(state.mode);
+    var swState = getStopwatchStateName(sw);
+
+    var container = $('aforo-stopwatch');
+    if (container) {
+      container.setAttribute('data-sw-state', swState);
+    }
+
     var display = $('aforo-stopwatch-display');
     if (display) {
-      display.textContent = formatStopwatch(state.swElapsedMs);
+      display.textContent = formatStopwatch(sw.elapsedMs);
+    }
+
+    var statusEl = $('aforo-sw-status');
+    if (statusEl) {
+      statusEl.textContent = swState === 'running'
+        ? 'Midiendo'
+        : (swState === 'stopped' ? 'Registrado' : 'Listo');
+    }
+
+    var btn = $('aforo-sw-btn');
+    if (btn) {
+      if (swState === 'running') {
+        btn.textContent = '⏹ DETENER';
+      } else if (swState === 'stopped') {
+        btn.textContent = '↺ REINICIAR A 0.0 s';
+      } else {
+        btn.textContent = '▶ INICIAR AFORO';
+      }
+    }
+
+    var resumeBtn = $('aforo-sw-resume');
+    if (resumeBtn) {
+      resumeBtn.hidden = swState !== 'stopped';
+    }
+
+    var progressEl = $('aforo-sw-progress');
+    if (progressEl) {
+      var progress = 0;
+      if (sw.elapsedMs > 0) {
+        var modSec = (sw.elapsedMs / 1000) % 60;
+        progress = modSec === 0 ? 1 : modSec / 60;
+      }
+      var offset = SW_RING_CIRCUMFERENCE * (1 - progress);
+      progressEl.style.strokeDasharray = SW_RING_CIRCUMFERENCE.toFixed(2);
+      progressEl.style.strokeDashoffset = offset.toFixed(2);
     }
   }
 
-  function startStopwatch() {
-    if (state.swRunning) return;
-    state.swRunning = true;
-    state.swStartEpoch = Date.now() - state.swElapsedMs;
-    state.swTimerId = setInterval(function () {
-      state.swElapsedMs = Date.now() - state.swStartEpoch;
-      updateStopwatchDisplay();
-      var tiempoInput = $('aforo-tiempo');
-      if (tiempoInput) {
-        tiempoInput.value = (state.swElapsedMs / 1000).toFixed(1);
-        recalcAforo();
+  function syncTiempoInputFromSw() {
+    var sw = getSw(state.mode);
+    var tiempoInput = $('aforo-tiempo');
+    if (!tiempoInput) return;
+    tiempoInput.value = (sw.elapsedMs > 0 || sw.running) ? (sw.elapsedMs / 1000).toFixed(1) : '';
+    recalcAforo();
+  }
+
+  function syncStopwatchOnModeSwitch() {
+    updateStopwatchUI();
+    syncTiempoInputFromSw();
+  }
+
+  function startStopwatch(targetMode) {
+    var mode = targetMode || state.mode;
+    var sw = getSw(mode);
+    if (sw.running) return;
+    sw.running = true;
+    sw.startEpoch = Date.now() - sw.elapsedMs;
+    sw.timerId = setInterval(function () {
+      sw.elapsedMs = Date.now() - sw.startEpoch;
+      if (state.mode === mode) {
+        updateStopwatchUI();
+        syncTiempoInputFromSw();
       }
     }, 100);
-  }
-
-  function pauseStopwatch() {
-    if (!state.swRunning) return;
-    state.swRunning = false;
-    clearInterval(state.swTimerId);
-    state.swTimerId = null;
-    state.swElapsedMs = Date.now() - state.swStartEpoch;
-    updateStopwatchDisplay();
-    var tiempoInput = $('aforo-tiempo');
-    if (tiempoInput) {
-      tiempoInput.value = (state.swElapsedMs / 1000).toFixed(1);
-      recalcAforo();
+    if (state.mode === mode) {
+      updateStopwatchUI();
     }
   }
 
-  function resetStopwatch() {
-    state.swRunning = false;
-    clearInterval(state.swTimerId);
-    state.swTimerId = null;
-    state.swElapsedMs = 0;
-    updateStopwatchDisplay();
-    var tiempoInput = $('aforo-tiempo');
-    if (tiempoInput) {
-      tiempoInput.value = '';
-      recalcAforo();
+  function stopStopwatch(targetMode, skipInputSync) {
+    var mode = targetMode || state.mode;
+    var sw = getSw(mode);
+    if (!sw.running) return;
+    sw.running = false;
+    clearInterval(sw.timerId);
+    sw.timerId = null;
+    sw.elapsedMs = Date.now() - sw.startEpoch;
+    if (state.mode === mode) {
+      updateStopwatchUI();
+      if (!skipInputSync) {
+        syncTiempoInputFromSw();
+      }
     }
+  }
+
+  function resetStopwatch(targetMode) {
+    var mode = targetMode || state.mode;
+    var sw = getSw(mode);
+    sw.running = false;
+    clearInterval(sw.timerId);
+    sw.timerId = null;
+    sw.elapsedMs = 0;
+    if (state.mode === mode) {
+      updateStopwatchUI();
+      syncTiempoInputFromSw();
+    }
+  }
+
+  function handleStopwatchMainClick() {
+    var sw = getSw(state.mode);
+    var swState = getStopwatchStateName(sw);
+    if (swState === 'idle') {
+      startStopwatch(state.mode);
+    } else if (swState === 'running') {
+      stopStopwatch(state.mode);
+    } else {
+      resetStopwatch(state.mode);
+    }
+  }
+
+  function handleAforoTiempoInput() {
+    var sw = getSw(state.mode);
+    if (sw.running) {
+      stopStopwatch(state.mode, true);
+    }
+    var raw = $('aforo-tiempo').value;
+    var parsed = parseFloat(raw);
+    sw.elapsedMs = (!isNaN(parsed) && parsed > 0) ? Math.round(parsed * 1000) : 0;
+    updateStopwatchUI();
+    recalcAforo();
   }
 
   function recalcAforo() {
@@ -458,10 +551,11 @@
     }
 
     $('aforo-volumen').addEventListener('input', recalcAforo);
-    $('aforo-tiempo').addEventListener('input', recalcAforo);
-    $('aforo-sw-start').addEventListener('click', startStopwatch);
-    $('aforo-sw-pause').addEventListener('click', pauseStopwatch);
-    $('aforo-sw-reset').addEventListener('click', resetStopwatch);
+    $('aforo-tiempo').addEventListener('input', handleAforoTiempoInput);
+    $('aforo-sw-btn').addEventListener('click', handleStopwatchMainClick);
+    $('aforo-sw-resume').addEventListener('click', function () {
+      startStopwatch(state.mode);
+    });
 
     $('btn-pasar-a-dosificacion').addEventListener('click', function () {
       var res = recalcAforo();

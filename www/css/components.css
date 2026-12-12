@@ -488,18 +488,32 @@
 /* --------------------------------------------------------------------------
    6. Cronómetro Integrado (Aforo)
    -------------------------------------------------------------------------- */
-.stopwatch {
-  padding: var(--space-3);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+@keyframes sw-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(234, 88, 12, 0);
+  }
 }
 
-.stopwatch__top {
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.stopwatch__header {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-2);
+  gap: var(--space-2);
 }
 
 .stopwatch__label {
@@ -508,17 +522,149 @@
   color: var(--text-secondary);
 }
 
+.stopwatch__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-border);
+}
+
+.stopwatch[data-sw-state="running"] .stopwatch__badge {
+  background-color: #FFEDD5;
+  color: #C2410C;
+  border-color: #FDBA74;
+}
+
+.stopwatch[data-sw-state="stopped"] .stopwatch__badge {
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  border-color: var(--status-ok-border);
+}
+
+.stopwatch__dial {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.stopwatch[data-sw-state="running"] .stopwatch__dial {
+  animation: sw-pulse 1.2s ease-in-out infinite;
+}
+
+.stopwatch__ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.stopwatch__ring-track {
+  fill: var(--bg-card);
+  stroke: var(--border-strong);
+  stroke-width: 8;
+}
+
+.stopwatch__ring-progress {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 376.99;
+  stroke-dashoffset: 376.99;
+  transition: stroke-dashoffset 0.1s linear, stroke 0.2s ease;
+}
+
+.stopwatch[data-sw-state="running"] .stopwatch__ring-progress {
+  stroke: #EA580C;
+}
+
+.stopwatch[data-sw-state="stopped"] .stopwatch__ring-progress {
+  stroke: #16A34A;
+}
+
+.stopwatch__readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 2px;
+}
+
 .stopwatch__display {
   font-family: var(--font-mono);
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1;
   color: var(--color-primary-dark);
 }
 
-.stopwatch__controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+.stopwatch[data-sw-state="running"] .stopwatch__display {
+  color: #C2410C;
+}
+
+.stopwatch[data-sw-state="stopped"] .stopwatch__display {
+  color: var(--status-ok-text);
+}
+
+.stopwatch__unit {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.stopwatch__btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-inverse);
+  background-color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.stopwatch__btn:active {
+  background-color: var(--color-primary-dark);
+}
+
+.stopwatch[data-sw-state="running"] .stopwatch__btn {
+  background-color: #DC2626;
+}
+
+.stopwatch[data-sw-state="running"] .stopwatch__btn:active {
+  background-color: #B91C1C;
+}
+
+.stopwatch[data-sw-state="stopped"] .stopwatch__btn {
+  background-color: #334155;
+}
+
+.stopwatch[data-sw-state="stopped"] .stopwatch__btn:active {
+  background-color: #1E293B;
+}
+
+.stopwatch__resume {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  padding: 4px 10px;
 }
 
 /* --------------------------------------------------------------------------
