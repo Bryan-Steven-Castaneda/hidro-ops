@@ -126,7 +126,13 @@
       }
     }
 
-    if (viewId === 'view-historico-ptap' || viewId === 'view-historico-ptar') {
+    if (prevView === 'view-aforo' && viewId !== 'view-aforo') {
+      stopStopwatch(state.mode);
+    }
+
+    if (viewId === 'view-aforo') {
+      updateStopwatchUI();
+    } else if (viewId === 'view-historico-ptap' || viewId === 'view-historico-ptar') {
       refreshHistoryUI();
     }
     window.scrollTo(0, 0);
@@ -224,14 +230,25 @@
     syncTiempoInputFromSw();
   }
 
+  function nowMs() {
+    if (window.performance && typeof window.performance.now === 'function') {
+      return window.performance.now();
+    }
+    return Date.now();
+  }
+
   function startStopwatch(targetMode) {
     var mode = targetMode || state.mode;
     var sw = getSw(mode);
     if (sw.running) return;
+    if (sw.timerId) {
+      clearInterval(sw.timerId);
+      sw.timerId = null;
+    }
     sw.running = true;
-    sw.startEpoch = Date.now() - sw.elapsedMs;
+    sw.startEpoch = nowMs() - sw.elapsedMs;
     sw.timerId = setInterval(function () {
-      sw.elapsedMs = Date.now() - sw.startEpoch;
+      sw.elapsedMs = nowMs() - sw.startEpoch;
       if (state.mode === mode) {
         updateStopwatchUI();
         syncTiempoInputFromSw();
@@ -245,11 +262,13 @@
   function stopStopwatch(targetMode, skipInputSync) {
     var mode = targetMode || state.mode;
     var sw = getSw(mode);
+    if (sw.timerId) {
+      clearInterval(sw.timerId);
+      sw.timerId = null;
+    }
     if (!sw.running) return;
     sw.running = false;
-    clearInterval(sw.timerId);
-    sw.timerId = null;
-    sw.elapsedMs = Date.now() - sw.startEpoch;
+    sw.elapsedMs = nowMs() - sw.startEpoch;
     if (state.mode === mode) {
       updateStopwatchUI();
       if (!skipInputSync) {
@@ -528,6 +547,18 @@
         return;
       }
 
+      var swMainBtn = e.target.closest('#aforo-sw-btn');
+      if (swMainBtn) {
+        handleStopwatchMainClick();
+        return;
+      }
+
+      var swResumeBtn = e.target.closest('#aforo-sw-resume');
+      if (swResumeBtn) {
+        startStopwatch(state.mode);
+        return;
+      }
+
       var delHistBtn = e.target.closest('[data-delete-history]');
       if (delHistBtn) {
         var hMode = delHistBtn.getAttribute('data-history-mode');
@@ -552,10 +583,6 @@
 
     $('aforo-volumen').addEventListener('input', recalcAforo);
     $('aforo-tiempo').addEventListener('input', handleAforoTiempoInput);
-    $('aforo-sw-btn').addEventListener('click', handleStopwatchMainClick);
-    $('aforo-sw-resume').addEventListener('click', function () {
-      startStopwatch(state.mode);
-    });
 
     $('btn-pasar-a-dosificacion').addEventListener('click', function () {
       var res = recalcAforo();

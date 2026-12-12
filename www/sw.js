@@ -2,7 +2,7 @@
    HidroOps - Service Worker (Estrategia Cache-First Offline)
    ========================================================================== */
 
-var CACHE_NAME = 'hidroops-cache-v1';
+var CACHE_NAME = 'hidroops-cache-v2';
 
 var APP_ASSETS = [
   './',
