@@ -26,6 +26,7 @@
     swStartEpoch: 0,
     swTimerId: null,
     currentView: 'view-menu-ptap',
+    hasModuleHistory: false,
     lastBackPressTime: 0
   };
 
@@ -71,12 +72,59 @@
     return state.mode === 'ptar' ? 'view-menu-ptar' : 'view-menu-ptap';
   }
 
-  function navigateTo(viewId) {
+  function isMenuView(viewId) {
+    return viewId === 'view-menu-ptap' || viewId === 'view-menu-ptar';
+  }
+
+  function getBaseUrl() {
+    return window.location.href.split('#')[0];
+  }
+
+  function clearHistoryState(menuViewId) {
+    state.hasModuleHistory = false;
+    if (window.history && typeof window.history.replaceState === 'function') {
+      window.history.replaceState({ vista: menuViewId }, '', getBaseUrl());
+    }
+  }
+
+  function goBackToMenu() {
+    var hasModuleState = state.hasModuleHistory ||
+      (window.history && window.history.state && window.history.state.vista && !isMenuView(window.history.state.vista));
+
+    if (hasModuleState && window.history && typeof window.history.back === 'function') {
+      window.history.back();
+      return;
+    }
+
+    var menuId = getMenuViewId();
+    clearHistoryState(menuId);
+    navigateTo(menuId, { skipHistory: true });
+  }
+
+  function navigateTo(viewId, options) {
+    var opts = options || {};
+    var prevView = state.currentView;
     state.currentView = viewId;
+
     var views = document.querySelectorAll('.view');
     for (var i = 0; i < views.length; i++) {
       views[i].hidden = views[i].id !== viewId;
     }
+
+    if (!opts.skipHistory && window.history) {
+      if (!isMenuView(viewId)) {
+        if (isMenuView(prevView) && !state.hasModuleHistory && typeof window.history.pushState === 'function') {
+          window.history.pushState({ vista: viewId }, '', '#' + viewId);
+          state.hasModuleHistory = true;
+        } else if (typeof window.history.replaceState === 'function') {
+          window.history.replaceState({ vista: viewId }, '', '#' + viewId);
+          state.hasModuleHistory = true;
+        }
+      } else {
+        clearHistoryState(viewId);
+      }
+    }
+
     if (viewId === 'view-historico-ptap' || viewId === 'view-historico-ptar') {
       refreshHistoryUI();
     }
@@ -351,7 +399,7 @@
 
       var backBtn = e.target.closest('[data-back-menu]');
       if (backBtn) {
-        navigateTo(state.mode === 'ptar' ? 'view-menu-ptar' : 'view-menu-ptap');
+        goBackToMenu();
         return;
       }
 
@@ -728,6 +776,12 @@
         UI.showToast('Histórico PTAR limpiado.');
       }
     });
+    window.addEventListener('popstate', function () {
+      if (!isMenuView(state.currentView)) {
+        state.hasModuleHistory = false;
+        navigateTo(getMenuViewId(), { skipHistory: true });
+      }
+    });
   }
 
   function registerCapacitorBackButton() {
@@ -740,13 +794,9 @@
     }
 
     capApp.addListener('backButton', function () {
-      var isMainMenu =
-        state.currentView === 'view-menu-ptap' ||
-        state.currentView === 'view-menu-ptar';
-
-      if (!isMainMenu) {
+      if (!isMenuView(state.currentView)) {
         state.lastBackPressTime = 0;
-        navigateTo(getMenuViewId());
+        goBackToMenu();
         return;
       }
 
