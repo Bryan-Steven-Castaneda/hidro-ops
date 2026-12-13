@@ -315,13 +315,22 @@
   /* ------------------------------------------------------------------------
      Eficiencia de Remoción (PTAR)
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     Eficiencia de Remoción (PTAR)
+     ------------------------------------------------------------------------ */
   function renderRemocion(res) {
     var elPct = $('remocion-pct');
     var elEstado = $('remocion-estado');
     var elBar = $('remocion-bar');
     var elDetalle = $('remocion-detalle');
+    var resultBox = elPct ? elPct.closest('.result-box') : null;
 
     if (!elPct || !elEstado || !elBar || !elDetalle) return;
+
+    // Limpiamos cualquier color anterior del recuadro
+    if (resultBox) {
+      resultBox.classList.remove('is-status-ok', 'is-status-medium', 'is-status-critical');
+    }
 
     if (!res || !res.valid) {
       elPct.textContent = '-- %';
@@ -337,12 +346,16 @@
     elEstado.textContent = res.estado;
     elEstado.className = 'status-pill status-pill--' + res.statusKey;
 
+    // Aquí le ponemos la clase al recuadro completo para que el CSS lo pinte de ámbar o rojo
+    if (resultBox && res.statusKey) {
+      resultBox.classList.add('is-status-' + res.statusKey);
+    }
+
     var clamped = Math.max(0, Math.min(100, res.remocion));
     elBar.style.width = clamped + '%';
     elBar.className = 'progress-fill progress-fill--' + res.statusKey;
     elDetalle.textContent = res.detalle;
   }
-
   /* ------------------------------------------------------------------------
      Vertimiento y Proceso (PTAR)
      ------------------------------------------------------------------------ */

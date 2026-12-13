@@ -1451,3 +1451,144 @@ body[data-mode="ptar"] .combo-item span:first-child {
   color: #34d399 !important;
   font-weight: 700 !important;
 }
+
+/* ==========================================================================
+   ESCALA DE RIESGO IRCA, PTAR Y STATUS PILLS EN DARK MODE
+   ========================================================================== */
+
+/* Píldoras de estado (.status-pill) en IRCA, Remoción y Vertimiento */
+.status-pill--ok {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+}
+
+.status-pill--low {
+  background-color: rgba(56, 189, 248, 0.16) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+}
+
+.status-pill--medium {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.45) !important;
+}
+
+.status-pill--high {
+  background-color: rgba(249, 115, 22, 0.18) !important;
+  color: #fb923c !important;
+  border: 1px solid rgba(249, 115, 22, 0.45) !important;
+}
+
+.status-pill--critical {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+}
+
+/* Barra de 5 niveles de riesgo IRCA y 3 niveles PTAR (.risk-scale__item.is-active) */
+.risk-scale__item.is-active {
+  font-weight: 700 !important;
+  transform: translateY(-1px);
+}
+
+.risk-scale__item[data-risk="ok"].is-active {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  border-color: #10b981 !important;
+  color: #34d399 !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.28) !important;
+}
+
+.risk-scale__item[data-risk="low"].is-active {
+  background-color: rgba(56, 189, 248, 0.22) !important;
+  border-color: #38bdf8 !important;
+  color: #7dd3fc !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.28) !important;
+}
+
+.risk-scale__item[data-risk="medium"].is-active {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  border-color: #f59e0b !important;
+  color: #fcd34d !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.28) !important;
+}
+
+.risk-scale__item[data-risk="high"].is-active {
+  background-color: rgba(249, 115, 22, 0.22) !important;
+  border-color: #f97316 !important;
+  color: #fdba74 !important;
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.28) !important;
+}
+
+.risk-scale__item[data-risk="critical"].is-active {
+  background-color: rgba(239, 68, 68, 0.24) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.3) !important;
+}
+
+/* ==========================================================================
+   CORRECCIÓN CRONÓMETRO DARK MODE Y RECUADRO DINÁMICO DE REMOCIÓN
+   ========================================================================== */
+
+/* 1. Eliminar círculo blanco del cronómetro y hacer visibles los números */
+.stopwatch__center,
+.stopwatch__face,
+.stopwatch__inner {
+  background-color: #090d16 !important;
+  border: 1px solid #1f2937 !important;
+}
+
+.stopwatch__display,
+#aforo-stopwatch-display {
+  color: #ffffff !important;
+}
+
+.stopwatch__unit,
+.stopwatch__center span {
+  color: #94a3b8 !important;
+}
+
+/* 2. Fondo oscuro de la pista de la barra de progreso (.progress-track) */
+.progress-track {
+  background-color: #070b14 !important;
+  border: 1px solid #1f2937 !important;
+}
+
+/* 3. Recuadro de Remoción dinámico según eficiencia (Ámbar o Rojo) */
+body[data-mode="ptar"] .result-box.is-status-medium {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+  border-color: rgba(245, 158, 11, 0.48) !important;
+}
+
+body[data-mode="ptar"] .result-box.is-status-medium .result-box__main {
+  color: #fbbf24 !important;
+}
+
+body[data-mode="ptar"] .result-box.is-status-critical {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
+  border-color: rgba(239, 68, 68, 0.52) !important;
+}
+
+body[data-mode="ptar"] .result-box.is-status-critical .result-box__main {
+  color: #f87171 !important;
+}
+
+/* Eliminar círculo blanco del reloj SVG en Aforo Volumétrico */
+#aforo-stopwatch svg circle:first-of-type,
+#aforo-stopwatch circle[fill="#fff"],
+#aforo-stopwatch circle[fill="#ffffff"],
+#aforo-stopwatch circle[fill="white"] {
+  fill: #090d16 !important;
+}
+
+#aforo-stopwatch [class*="stopwatch"] {
+  background-color: transparent !important;
+}
+
+#aforo-stopwatch-display {
+  color: #ffffff !important;
+  position: relative;
+  z-index: 2;
+}
