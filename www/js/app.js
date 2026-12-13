@@ -19,6 +19,7 @@
     recetaTab: 'tab-receta-base',
     rellenoTipo: 'gastado',
     autonomiaMode: 'litros',
+    concMode: 'resultante',
     selectedRecipeId: '',
     lastAforoLs: 0,
     swByMode: {
@@ -472,6 +473,89 @@
   }
 
   /* ------------------------------------------------------------------------
+     6B. Cálculo de Concentración (Resultante y Preparar Objetivo)
+     ------------------------------------------------------------------------ */
+  function recalcConcentracion() {
+    var labelEl = $('conc-resultado-label');
+    var mainEl = $('conc-resultado-main');
+    var c1Label = $('conc-chip1-label');
+    var c1Val = $('conc-chip1-val');
+    var c2Label = $('conc-chip2-label');
+    var c2Val = $('conc-chip2-val');
+    var notaEl = $('conc-resultado-nota');
+
+    if (state.concMode === 'resultante') {
+      var cant = parseFloat($('conc-res-quimico').value);
+      var unidad = $('conc-res-unidad').value;
+      var pureza = parseFloat($('conc-res-pureza').value);
+      var aguaL = parseFloat($('conc-res-agua').value);
+
+      labelEl.textContent = 'Concentración final obtenida';
+      c1Label.textContent = 'En partes por millón';
+      c2Label.textContent = 'Gramos / mL por litro';
+
+      if (!(cant > 0) || !(aguaL > 0) || !(pureza > 0)) {
+        mainEl.textContent = '0.00 %';
+        c1Val.textContent = '0 ppm (mg/L)';
+        c2Val.textContent = '0.00 g/L';
+        notaEl.textContent = 'Ingresa cantidad de químico y litros de agua.';
+        return { valid: false };
+      }
+
+      var gramosBrutos = (unidad === 'kg' || unidad === 'L') ? cant * 1000 : cant;
+      var activoGramos = gramosBrutos * (pureza / 100);
+      var gPorLitro = activoGramos / aguaL;
+      var porcentaje = (gPorLitro / 1000) * 100;
+      var ppm = gPorLitro * 1000;
+      var sufijoTipo = (unidad === 'L' || unidad === 'mL') ? ' v/v' : ' p/v';
+
+      mainEl.textContent = porcentaje.toFixed(2) + ' %' + sufijoTipo;
+      c1Val.textContent = Math.round(ppm).toLocaleString('es-CO') + ' ppm';
+      c2Val.textContent = gPorLitro.toFixed(2) + (unidad === 'L' || unidad === 'mL' ? ' mL/L' : ' g/L');
+      notaEl.textContent = 'Mezcla de ' + cant + ' ' + unidad + ' (pureza ' + pureza + '%) en ' + aguaL + ' L de agua.';
+
+      return {
+        valid: true,
+        resumen: 'Concentración: ' + porcentaje.toFixed(2) + '% (' + Math.round(ppm) + ' ppm)',
+        detalle: notaEl.textContent
+      };
+    } else {
+      var objVal = parseFloat($('conc-obj-valor').value);
+      var objUnidad = $('conc-obj-unidad').value;
+      var purezaObj = parseFloat($('conc-obj-pureza').value);
+      var aguaObjL = parseFloat($('conc-obj-agua').value);
+
+      labelEl.textContent = 'Producto comercial a agregar';
+      c1Label.textContent = 'En gramos / mililitros';
+      c2Label.textContent = 'Ingrediente activo puro';
+
+      if (!(objVal > 0) || !(aguaObjL > 0) || !(purezaObj > 0)) {
+        mainEl.textContent = '0.00 kg (o L)';
+        c1Val.textContent = '0 g (o mL)';
+        c2Val.textContent = '0.00 g';
+        notaEl.textContent = 'Ingresa la concentración deseada y los litros de agua.';
+        return { valid: false };
+      }
+
+      var pctObjetivo = objUnidad === 'ppm' ? (objVal / 10000) : objVal;
+      var activoReqGramos = (pctObjetivo / 100) * (aguaObjL * 1000);
+      var comercialGramos = activoReqGramos / (purezaObj / 100);
+      var comercialKg = comercialGramos / 1000;
+
+      mainEl.textContent = comercialKg.toFixed(3) + ' kg (o L)';
+      c1Val.textContent = comercialGramos.toFixed(1) + ' g (o mL)';
+      c2Val.textContent = activoReqGramos.toFixed(1) + ' g activos';
+      notaEl.textContent = 'Para preparar ' + aguaObjL + ' L al ' + pctObjetivo.toFixed(3) + '% (' + Math.round(pctObjetivo * 10000) + ' ppm) con producto al ' + purezaObj + '%.';
+
+      return {
+        valid: true,
+        resumen: 'Preparar al ' + pctObjetivo.toFixed(2) + '%: agregar ' + comercialKg.toFixed(3) + ' kg/L',
+        detalle: notaEl.textContent
+      };
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      7. Históricos y Portapapeles
      ------------------------------------------------------------------------ */
   function refreshHistoryUI() {
@@ -893,6 +977,42 @@
           ? 'Guardado con alerta: ' + evalRes.alertas[0]
           : 'Control de vertimiento guardado en histórico PTAR.'
       );
+    });
+
+    // Cálculo de Concentración
+    var concModeBtns = document.querySelectorAll('[data-conc-mode]');
+    for (var cm = 0; cm < concModeBtns.length; cm++) {
+      concModeBtns[cm].addEventListener('click', function () {
+        state.concMode = this.getAttribute('data-conc-mode');
+        setSegmentedActive('data-conc-mode', state.concMode);
+        var isPrep = state.concMode === 'preparar';
+        $('conc-panel-resultante').hidden = isPrep;
+        $('conc-panel-preparar').hidden = !isPrep;
+        recalcConcentracion();
+      });
+    }
+
+    var concInputs = [
+      'conc-res-quimico', 'conc-res-unidad', 'conc-res-pureza', 'conc-res-agua',
+      'conc-obj-valor', 'conc-obj-unidad', 'conc-obj-pureza', 'conc-obj-agua'
+    ];
+    for (var ci = 0; ci < concInputs.length; ci++) {
+      $(concInputs[ci]).addEventListener('input', recalcConcentracion);
+      $(concInputs[ci]).addEventListener('change', recalcConcentracion);
+    }
+
+    $('btn-guardar-concentracion').addEventListener('click', function () {
+      var res = recalcConcentracion();
+      if (!res.valid) {
+        UI.showToast('Completa los datos de concentración primero.');
+        return;
+      }
+      Storage.addHistory(state.mode, {
+        modulo: 'Cálculo de Concentración',
+        resumen: res.resumen,
+        detalle: res.detalle
+      });
+      UI.showToast('Cálculo de concentración guardado en histórico.');
     });
 
     // Históricos (Copiar y Limpiar)

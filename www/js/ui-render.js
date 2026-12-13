@@ -100,6 +100,12 @@
     panel1.hidden = isTwo;
     panel2.hidden = !isTwo;
 
+    var alertaConc = $('dosis-alerta-concentracion');
+    if (alertaConc) {
+      alertaConc.hidden = !(res && res.valid && res.excedeCapacidad);
+    }
+    
+
     if (!res || !res.valid) {
       res1p.textContent = '0.0 %';
       nota1p.textContent = 'Ingresa capacidad de la bomba e inyección requerida.';
