@@ -20,6 +20,14 @@
     rellenoTipo: 'gastado',
     autonomiaMode: 'litros',
     concMode: 'resultante',
+    cloroPoints: [
+      { dosis: '0.5', residual: '0.20' },
+      { dosis: '1.0', residual: '0.45' },
+      { dosis: '1.5', residual: '0.30' },
+      { dosis: '2.0', residual: '0.75' },
+      { dosis: '2.5', residual: '1.25' },
+      { dosis: '3.0', residual: '1.75' }
+    ],
     selectedRecipeId: '',
     lastAforoLs: 0,
     swByMode: {
@@ -554,6 +562,332 @@
       };
     }
   }
+/* ------------------------------------------------------------------------
+     6C. Balance de Captación y Producción (Reporte CAR)
+     ------------------------------------------------------------------------ */
+  function recalcBalanceCAR() {
+    var hCap = parseFloat($('car-horas-cap').value);
+    var hTrat = parseFloat($('car-horas-trat').value);
+
+    // 2. Contador Captación
+    var capIni = parseFloat($('car-cap-ini').value);
+    var capFin = parseFloat($('car-cap-fin').value);
+    var hasCap = !isNaN(capIni) && !isNaN(capFin) && capFin >= capIni;
+    var volCap = hasCap ? (capFin - capIni) : 0;
+    var capLs = (hasCap && hCap > 0) ? (volCap * 1000) / (hCap * 3600) : 0;
+
+    $('car-cap-vol').textContent = volCap.toFixed(2) + ' m³';
+    $('car-cap-ls').textContent = capLs.toFixed(3) + ' L/s';
+
+    // 3. Contador Distribución a Red
+    var redIni = parseFloat($('car-red-ini').value);
+    var redFin = parseFloat($('car-red-fin').value);
+    var hasRed = !isNaN(redIni) && !isNaN(redFin) && redFin >= redIni;
+    var volRed = hasRed ? (redFin - redIni) : 0;
+    var redLs = (hasRed && hTrat > 0) ? (volRed * 1000) / (hTrat * 3600) : 0;
+
+    $('car-red-vol').textContent = volRed.toFixed(2) + ' m³';
+    $('car-red-ls').textContent = redLs.toFixed(3) + ' L/s';
+
+    // 4. Contador Retrolavado / Purgas
+    var retroIni = parseFloat($('car-retro-ini').value);
+    var retroFin = parseFloat($('car-retro-fin').value);
+    var hasRetro = !isNaN(retroIni) && !isNaN(retroFin) && retroFin >= retroIni;
+    var volRetro = hasRetro ? (retroFin - retroIni) : 0;
+
+    $('car-retro-vol').textContent = volRetro.toFixed(2) + ' m³';
+
+    // 5. Balance de Tanque Almacenamiento
+    var tanqIni = parseFloat($('car-tanque-ini').value);
+    var tanqFin = parseFloat($('car-tanque-fin').value);
+    var hasTanque = !isNaN(tanqIni) && !isNaN(tanqFin);
+    var varTanque = hasTanque ? (tanqFin - tanqIni) : 0;
+    var signoTanque = varTanque > 0 ? '+' : '';
+
+    $('car-tanque-var').textContent = signoTanque + varTanque.toFixed(2) + ' m³';
+
+    // Resumen Final: Agua Preparada Total (CAR)
+    var hasProdData = hasRed || hasRetro || hasTanque;
+    var volPreparado = hasProdData ? (volRed + volRetro + varTanque) : 0;
+    var prodLs = (hasProdData && hTrat > 0 && volPreparado > 0)
+      ? (volPreparado * 1000) / (hTrat * 3600)
+      : 0;
+    var pctRetro = (volPreparado > 0 && volRetro > 0)
+      ? (volRetro / volPreparado) * 100
+      : 0;
+
+    $('car-prod-total').textContent = volPreparado.toFixed(2) + ' m³';
+    $('car-prod-ls').textContent = prodLs.toFixed(3) + ' L/s';
+    $('car-pct-retrolavado').textContent = 'Retrolavado: ' + pctRetro.toFixed(1) + '%';
+
+    // Alerta únicamente si el volumen preparado es negativo (< 0 m³)
+    var alertaNeg = $('car-alerta-negativo');
+    if (alertaNeg) {
+      alertaNeg.hidden = !(hasProdData && volPreparado < 0);
+    }
+
+    var textoReporte =
+      'REPORTE CAR · BALANCE CAPTACIÓN Y PRODUCCIÓN (HidroOps)\n' +
+      '-------------------------------------------------------\n' +
+      '• Captación (' + (hCap || 0) + ' h): ' + volCap.toFixed(2) + ' m³ (' + capLs.toFixed(3) + ' L/s)\n' +
+      '• Distribución a Red (' + (hTrat || 0) + ' h): ' + volRed.toFixed(2) + ' m³ (' + redLs.toFixed(3) + ' L/s)\n' +
+      '• Gasto Retrolavado: ' + volRetro.toFixed(2) + ' m³ (' + pctRetro.toFixed(1) + '%)\n' +
+      '• Variación Tanque: ' + signoTanque + varTanque.toFixed(2) + ' m³\n' +
+      '• Agua Preparada Total (CAR): ' + volPreparado.toFixed(2) + ' m³ (' + prodLs.toFixed(3) + ' L/s)';
+
+    return {
+      valid: (hasCap && hCap > 0) || hasProdData,
+      volCap: volCap,
+      capLs: capLs,
+      volPreparado: volPreparado,
+      prodLs: prodLs,
+      pctRetro: pctRetro,
+      textoReporte: textoReporte
+    };
+  }
+
+
+  /* ------------------------------------------------------------------------
+     6D. Curva de Cloro (Punto de Quiebre y Gráfico SVG)
+     ------------------------------------------------------------------------ */
+  function renderCloroInputs() {
+    var listEl = $('cloro-puntos-list');
+    if (!listEl) return;
+
+    var html = '';
+    for (var i = 0; i < state.cloroPoints.length; i++) {
+      var pt = state.cloroPoints[i];
+      html +=
+        '<div class="grid-2" style="grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px;">' +
+        '<label class="field">' +
+        '<span class="field__label">Dosis #' + (i + 1) + '</span>' +
+        '<span class="input-unit">' +
+        '<input type="number" inputmode="decimal" min="0" step="any" data-cloro-idx="' + i + '" data-cloro-field="dosis" value="' + pt.dosis + '" placeholder="mg/L">' +
+        '<span class="input-unit__addon">mg/L</span>' +
+        '</span>' +
+        '</label>' +
+        '<label class="field">' +
+        '<span class="field__label">Residual</span>' +
+        '<span class="input-unit">' +
+        '<input type="number" inputmode="decimal" min="0" step="any" data-cloro-idx="' + i + '" data-cloro-field="residual" value="' + pt.residual + '" placeholder="mg/L">' +
+        '<span class="input-unit__addon">mg/L</span>' +
+        '</span>' +
+        '</label>' +
+        '<button type="button" class="btn btn--danger btn--sm" data-cloro-del="' + i + '" aria-label="Eliminar punto" ' +
+        (state.cloroPoints.length <= 3 ? 'disabled' : '') + '>✕</button>' +
+        '</div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  function recalcCurvaCloro() {
+    var validPts = [];
+    for (var i = 0; i < state.cloroPoints.length; i++) {
+      var d = parseFloat(state.cloroPoints[i].dosis);
+      var r = parseFloat(state.cloroPoints[i].residual);
+      if (!isNaN(d) && !isNaN(r) && d >= 0 && r >= 0) {
+        validPts.push({ dosis: d, residual: r });
+      }
+    }
+
+    validPts.sort(function (a, b) { return a.dosis - b.dosis; });
+
+    var optEl = $('cloro-dosis-optima');
+    var quiebreEl = $('cloro-quiebre-val');
+    var demandaEl = $('cloro-demanda-val');
+    var notaEl = $('cloro-nota');
+    var svgContainer = $('cloro-svg-container');
+
+    if (validPts.length < 3) {
+      optEl.textContent = '-- mg/L';
+      quiebreEl.textContent = '-- mg/L';
+      demandaEl.textContent = '-- mg/L';
+      notaEl.textContent = 'Ingresa al menos 3 puntos válidos para trazar la curva.';
+      if (svgContainer) svgContainer.innerHTML = '';
+      return { valid: false };
+    }
+
+    // Detectar punto de quiebre (mínimo local tras un pico o punto de inflexión)
+    var breakpoint = null;
+    for (var j = 1; j < validPts.length - 1; j++) {
+      if (validPts[j].residual <= validPts[j - 1].residual && validPts[j].residual < validPts[j + 1].residual) {
+        breakpoint = validPts[j];
+        break;
+      }
+    }
+    if (!breakpoint) {
+      // Si no hay valle marcado, tomar el punto de menor pendiente antes del ascenso libre
+      breakpoint = validPts[Math.floor(validPts.length / 2)];
+    }
+
+    var demanda = Math.max(0, breakpoint.dosis - breakpoint.residual);
+
+    // Buscar dosis óptima después del quiebre que cumpla Res. 2115 (0.3 - 2.0 mg/L)
+    var optima = null;
+    for (var k = 0; k < validPts.length; k++) {
+      if (validPts[k].dosis >= breakpoint.dosis && validPts[k].residual >= 0.3 && validPts[k].residual <= 2.0) {
+        optima = validPts[k];
+        break;
+      }
+    }
+    if (!optima) {
+      for (var m = 0; m < validPts.length; m++) {
+        if (validPts[m].residual >= 0.3 && validPts[m].residual <= 2.0) {
+          optima = validPts[m];
+          break;
+        }
+      }
+    }
+
+    quiebreEl.textContent = breakpoint.dosis.toFixed(2) + ' mg/L';
+    demandaEl.textContent = demanda.toFixed(2) + ' mg/L';
+
+    if (optima) {
+      optEl.textContent = optima.dosis.toFixed(2) + ' mg/L (res. ' + optima.residual.toFixed(2) + ')';
+      notaEl.textContent = 'Punto de quiebre en ' + breakpoint.dosis.toFixed(2) + ' mg/L. Con ' + optima.dosis.toFixed(2) + ' mg/L se asegura cloro libre dentro de 0.3–2.0 mg/L.';
+    } else {
+      optEl.textContent = 'Fuera de rango';
+      notaEl.textContent = 'Ningún punto ensayado quedó entre 0.3 y 2.0 mg/L después del quiebre (' + breakpoint.dosis.toFixed(2) + ' mg/L).';
+    }
+
+    // Dibujar gráfico SVG estético en Dark Mode
+    if (svgContainer) {
+      var W = 400, H = 240, padL = 42, padR = 20, padT = 24, padB = 38;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var maxD = Math.max.apply(null, validPts.map(function (p) { return p.dosis; })) * 1.12 || 5;
+      var maxR = Math.max(2.5, Math.max.apply(null, validPts.map(function (p) { return p.residual; })) * 1.18);
+
+      function toX(d) { return padL + (d / maxD) * plotW; }
+      function toY(r) { return padT + plotH - (r / maxR) * plotH; }
+
+      var y03 = toY(0.3);
+      var y20 = toY(2.0);
+      var bandHeight = Math.max(0, y03 - y20);
+
+      var polyPts = validPts.map(function (p) {
+        return toX(p.dosis).toFixed(1) + ',' + toY(p.residual).toFixed(1);
+      }).join(' ');
+
+      var firstX = toX(validPts[0].dosis).toFixed(1);
+      var lastX = toX(validPts[validPts.length - 1].dosis).toFixed(1);
+      var baseY = (padT + plotH).toFixed(1);
+      var areaPts = firstX + ',' + baseY + ' ' + polyPts + ' ' + lastX + ',' + baseY;
+
+      var gridY = '';
+      var stepsY = 4;
+      for (var gy = 0; gy <= stepsY; gy++) {
+        var valY = (maxR / stepsY) * gy;
+        var posY = toY(valY).toFixed(1);
+        gridY += '<line x1="' + padL + '" y1="' + posY + '" x2="' + (W - padR) + '" y2="' + posY + '" stroke="#1f2937" stroke-width="1"/>';
+        gridY += '<text x="' + (padL - 6) + '" y="' + (Number(posY) + 3) + '" font-size="9" text-anchor="end" fill="#94a3b8">' + valY.toFixed(1) + '</text>';
+      }
+
+      var circles = '';
+      for (var c = 0; c < validPts.length; c++) {
+        var cx = toX(validPts[c].dosis);
+        var cy = toY(validPts[c].residual);
+        var isBp = validPts[c].dosis === breakpoint.dosis;
+        var isOpt = optima && validPts[c].dosis === optima.dosis;
+        var fill = isBp ? '#fbbf24' : (isOpt ? '#34d399' : '#38bdf8');
+        var radius = (isBp || isOpt) ? '5.5' : '4';
+
+        circles += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + radius + '" fill="' + fill + '" stroke="#090d16" stroke-width="1.8"/>';
+        circles += '<text x="' + cx.toFixed(1) + '" y="' + (cy - 8).toFixed(1) + '" font-size="8.5" font-weight="600" text-anchor="middle" fill="#f8fafc">' +
+                   validPts[c].residual.toFixed(2) + '</text>';
+        circles += '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 13) + '" font-size="8.5" text-anchor="middle" fill="#94a3b8">' +
+                   validPts[c].dosis.toFixed(1) + '</text>';
+      }
+
+      svgContainer.innerHTML =
+        '<svg id="curva-cloro-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto; display:block; background:#090d16; border-radius:12px; border:1px solid #1f2937;">' +
+        '<defs>' +
+        '<linearGradient id="cloroAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>' +
+        '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0.01"/>' +
+        '</linearGradient>' +
+        '</defs>' +
+        '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#090d16" rx="12"/>' +
+        gridY +
+        '<rect x="' + padL + '" y="' + y20.toFixed(1) + '" width="' + plotW + '" height="' + bandHeight.toFixed(1) + '" fill="rgba(52, 211, 153, 0.14)"/>' +
+        '<line x1="' + padL + '" y1="' + y03.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y03.toFixed(1) + '" stroke="#34d399" stroke-dasharray="4,3" stroke-width="1.2"/>' +
+        '<line x1="' + padL + '" y1="' + y20.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y20.toFixed(1) + '" stroke="#34d399" stroke-dasharray="4,3" stroke-width="1.2"/>' +
+        '<text x="' + (W - padR - 4) + '" y="' + (y20 + 11).toFixed(1) + '" font-size="8.5" font-weight="600" text-anchor="end" fill="#34d399">Rango Res. 2115 (0.3 - 2.0 mg/L)</text>' +
+        '<polygon points="' + areaPts + '" fill="url(#cloroAreaGrad)"/>' +
+        '<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + polyPts + '"/>' +
+        circles +
+        '<text x="12" y="' + (H / 2) + '" font-size="9" font-weight="600" text-anchor="middle" fill="#94a3b8" transform="rotate(-90, 12, ' + (H / 2) + ')">Residual (mg/L)</text>' +
+        '<text x="' + (W / 2) + '" y="' + (H - 6) + '" font-size="9" font-weight="600" text-anchor="middle" fill="#94a3b8">Dosis aplicada (mg/L) · Ámbar: Quiebre · Verde: Óptima</text>' +
+        '</svg>';
+    }
+
+    return {
+      valid: true,
+      breakpoint: breakpoint.dosis,
+      demanda: demanda,
+      optima: optima ? optima.dosis : null,
+      residualOptimo: optima ? optima.residual : null
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     6E. Exportar / Importar Respaldo Completo JSON (Blindaje de Datos)
+     ------------------------------------------------------------------------ */
+  function exportBackupJSON() {
+    var payload = {
+      app: 'HidroOps',
+      fechaExportacion: new Date().toISOString(),
+      datos: {}
+    };
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('hidroops') !== -1) {
+        payload.datos[k] = localStorage.getItem(k);
+      }
+    }
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var fechaTag = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = 'hidroops_respaldo_' + fechaTag + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    UI.showToast('Respaldo JSON descargado correctamente.');
+  }
+
+  function importBackupJSON(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        var parsed = JSON.parse(ev.target.result);
+        if (!parsed || !parsed.datos || typeof parsed.datos !== 'object') {
+          UI.showToast('El archivo JSON no corresponde a un respaldo de HidroOps.');
+          return;
+        }
+        var keys = Object.keys(parsed.datos);
+        var count = 0;
+        for (var i = 0; i < keys.length; i++) {
+          if (keys[i].indexOf('hidroops') !== -1) {
+            localStorage.setItem(keys[i], parsed.datos[keys[i]]);
+            count++;
+          }
+        }
+        refreshRecipesUI();
+        refreshHistoryUI();
+        UI.showToast('Respaldo restaurado (' + count + ' bloques de datos).');
+      } catch (err) {
+        UI.showToast('Error al leer el archivo JSON.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+
 
   /* ------------------------------------------------------------------------
      7. Históricos y Portapapeles
@@ -918,6 +1252,8 @@
       UI.showToast('Registro IRCA guardado en histórico PTAP.');
     });
 
+    
+
     // Remoción (PTAR)
     $('remocion-entrada').addEventListener('input', recalcRemocion);
     $('remocion-salida').addEventListener('input', recalcRemocion);
@@ -1015,6 +1351,125 @@
       UI.showToast('Cálculo de concentración guardado en histórico.');
     });
 
+    // Balance de Captación y Producción (CAR)
+    var carInputs = [
+      'car-horas-cap', 'car-horas-trat',
+      'car-cap-ini', 'car-cap-fin',
+      'car-red-ini', 'car-red-fin',
+      'car-retro-ini', 'car-retro-fin',
+      'car-tanque-ini', 'car-tanque-fin'
+    ];
+    for (var ci2 = 0; ci2 < carInputs.length; ci2++) {
+      $(carInputs[ci2]).addEventListener('input', recalcBalanceCAR);
+    }
+
+    $('btn-guardar-car').addEventListener('click', function () {
+      var res = recalcBalanceCAR();
+      if (!res.valid) {
+        UI.showToast('Ingresa las lecturas de contadores primero.');
+        return;
+      }
+      Storage.addHistory('ptap', {
+        modulo: 'Balance CAR',
+        resumen: 'Cap: ' + res.capLs.toFixed(3) + ' L/s · Prod: ' + res.prodLs.toFixed(3) + ' L/s (' + res.volPreparado.toFixed(2) + ' m³)',
+        detalle: 'Vol. Captado: ' + res.volCap.toFixed(2) + ' m³ · Retrolavado: ' + res.pctRetro.toFixed(1) + '%'
+      });
+      UI.showToast('Balance CAR guardado en histórico PTAP.');
+    });
+
+    $('btn-copiar-car').addEventListener('click', function () {
+      var res = recalcBalanceCAR();
+      if (!res.valid) {
+        UI.showToast('Ingresa las lecturas de contadores antes de copiar.');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(res.textoReporte).then(function () {
+          UI.showToast('Reporte CAR copiado al portapapeles.');
+        }).catch(function () {
+          fallbackCopy(res.textoReporte);
+        });
+      } else {
+        fallbackCopy(res.textoReporte);
+      }
+    });
+
+    // Curva de Cloro
+    $('cloro-puntos-list').addEventListener('input', function (e) {
+      var idx = e.target.getAttribute('data-cloro-idx');
+      var field = e.target.getAttribute('data-cloro-field');
+      if (idx !== null && field) {
+        state.cloroPoints[Number(idx)][field] = e.target.value;
+        recalcCurvaCloro();
+      }
+    });
+
+    $('cloro-puntos-list').addEventListener('click', function (e) {
+      var delBtn = e.target.closest('[data-cloro-del]');
+      if (delBtn && state.cloroPoints.length > 3) {
+        var idx = Number(delBtn.getAttribute('data-cloro-del'));
+        state.cloroPoints.splice(idx, 1);
+        renderCloroInputs();
+        recalcCurvaCloro();
+      }
+    });
+
+    $('btn-cloro-add').addEventListener('click', function () {
+      var last = state.cloroPoints[state.cloroPoints.length - 1];
+      var nextDosis = last && !isNaN(parseFloat(last.dosis)) ? (parseFloat(last.dosis) + 0.5).toFixed(1) : '';
+      state.cloroPoints.push({ dosis: nextDosis, residual: '' });
+      renderCloroInputs();
+      recalcCurvaCloro();
+    });
+
+    $('btn-cloro-ejemplo').addEventListener('click', function () {
+      state.cloroPoints = [
+        { dosis: '0.5', residual: '0.20' },
+        { dosis: '1.0', residual: '0.45' },
+        { dosis: '1.5', residual: '0.30' },
+        { dosis: '2.0', residual: '0.75' },
+        { dosis: '2.5', residual: '1.25' },
+        { dosis: '3.0', residual: '1.75' }
+      ];
+      renderCloroInputs();
+      recalcCurvaCloro();
+      UI.showToast('Datos de ejemplo cargados.');
+    });
+
+    $('btn-guardar-cloro').addEventListener('click', function () {
+      var res = recalcCurvaCloro();
+      if (!res.valid) {
+        UI.showToast('Completa al menos 3 puntos de ensayo.');
+        return;
+      }
+      Storage.addHistory('ptap', {
+        modulo: 'Curva de Cloro',
+        resumen: res.optima !== null
+          ? 'Dosis óptima: ' + res.optima.toFixed(2) + ' mg/L · Quiebre: ' + res.breakpoint.toFixed(2) + ' mg/L'
+          : 'Punto de quiebre: ' + res.breakpoint.toFixed(2) + ' mg/L',
+        detalle: 'Demanda de cloro estimada: ' + res.demanda.toFixed(2) + ' mg/L'
+      });
+      UI.showToast('Curva de cloro guardada en histórico PTAP.');
+    });
+
+    // Exportar / Importar Respaldo JSON
+    $('btn-exportar-json-ptap').addEventListener('click', exportBackupJSON);
+    $('btn-exportar-json-ptar').addEventListener('click', exportBackupJSON);
+
+    $('btn-importar-json-ptap').addEventListener('click', function () {
+      $('input-importar-json').value = '';
+      $('input-importar-json').click();
+    });
+    $('btn-importar-json-ptar').addEventListener('click', function () {
+      $('input-importar-json').value = '';
+      $('input-importar-json').click();
+    });
+    $('input-importar-json').addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) {
+        importBackupJSON(e.target.files[0]);
+      }
+    });
+
     // Históricos (Copiar y Limpiar)
     $('btn-copiar-ptap').addEventListener('click', function () { copyShiftSummary('ptap'); });
     $('btn-copiar-ptar').addEventListener('click', function () { copyShiftSummary('ptar'); });
@@ -1099,6 +1554,11 @@
     setMode(prefs.mode, true);
     updateRecipeUnitAddons();
     recalcRecetario();
+    renderCloroInputs();
+    recalcCurvaCloro();
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(function () {});
+    }
     registerCapacitorBackButton();
     registerServiceWorker();
   }

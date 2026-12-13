@@ -989,3 +989,465 @@
   font-weight: 600;
   text-align: center;
 }
+
+/* ==========================================================================
+   ITERACIÓN 4: TEMA OSCURO INDUSTRIAL EXACTO AL MOCKUP
+   ========================================================================== */
+:root {
+  --bg-page: #090d16;
+  --bg-surface: #111827;
+  --bg-input: #070b14;
+  --border-card: #1f2937;
+  --border-input: #283548;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-ptap: #38bdf8;
+  --accent-ptar: #34d399;
+}
+
+body {
+  background-color: var(--bg-page) !important;
+  color: var(--text-main) !important;
+}
+html,
+body,
+.app-main {
+  background-color: #090d16 !important;
+  min-height: 100vh;
+}
+
+/* Cabecera y selector PTAP / PTAR */
+.app-header {
+  background-color: #0b1120 !important;
+  border-bottom: 1px solid var(--border-card) !important;
+}
+
+.mode-switch {
+  background-color: var(--bg-input) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 12px !important;
+}
+
+.mode-switch__btn {
+  color: var(--text-muted) !important;
+  border-radius: 10px !important;
+}
+
+body[data-mode="ptap"] .mode-switch__btn.is-active {
+  background-color: #162238 !important;
+  color: var(--accent-ptap) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+}
+
+body[data-mode="ptar"] .mode-switch__btn.is-active {
+  background-color: #0f2922 !important;
+  color: var(--accent-ptar) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+}
+
+/* Tarjetas principales y menú */
+.mode-banner,
+.card,
+.menu-card,
+.list-item,
+.empty-state,
+.formula-box {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 16px !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+.menu-card:hover {
+  border-color: #334155 !important;
+  background-color: #151e30 !important;
+}
+
+/* Títulos de tarjetas con acento de color */
+body[data-mode="ptap"] .card__title {
+  color: var(--accent-ptap) !important;
+  letter-spacing: 0.01em;
+}
+
+body[data-mode="ptar"] .card__title {
+  color: var(--accent-ptar) !important;
+  letter-spacing: 0.01em;
+}
+
+.mode-banner__title,
+.module-title,
+.menu-card__title,
+.list-item__title,
+.result-box__main,
+.metric-chip__value,
+.stopwatch__display {
+  color: #ffffff !important;
+}
+
+.mode-banner__sub,
+.module-subtitle,
+.card__subtitle,
+.menu-card__desc,
+.field__label,
+.field__ref,
+.result-box__label,
+.result-box__sub,
+.metric-chip__label,
+.list-item__meta {
+  color: var(--text-muted) !important;
+}
+
+/* Etiquetas y badges */
+.menu-card__tag,
+.step-badge,
+.stopwatch__badge {
+  background-color: var(--bg-input) !important;
+  color: var(--accent-ptap) !important;
+  border: 1px solid var(--border-input) !important;
+  border-radius: 8px !important;
+}
+
+body[data-mode="ptar"] .menu-card__tag,
+body[data-mode="ptar"] .step-badge,
+body[data-mode="ptar"] .stopwatch__badge {
+  color: var(--accent-ptar) !important;
+}
+
+/* Íconos SVG de tarjetas */
+.menu-card__icon {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  color: var(--accent-ptap) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  border-radius: 12px !important;
+}
+
+body[data-mode="ptar"] .menu-card__icon {
+  background-color: rgba(52, 211, 153, 0.12) !important;
+  color: var(--accent-ptar) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+
+/* Inputs redondeados oscuros con números grandes en blanco */
+.input-unit {
+  background-color: var(--bg-input) !important;
+  border: 1px solid var(--border-input) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.input-unit:focus-within {
+  border-color: var(--accent-ptap) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18) !important;
+}
+
+body[data-mode="ptar"] .input-unit:focus-within {
+  border-color: var(--accent-ptar) !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.18) !important;
+}
+
+input,
+select,
+textarea {
+  background-color: var(--bg-input) !important;
+  border-color: var(--border-input) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.input-unit input,
+.input-unit select {
+  border: none !important;
+}
+
+.input-unit__addon {
+  background-color: #0d1322 !important;
+  border-left: 1px solid var(--border-input) !important;
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+}
+
+/* Cajas de resultado interior con borde tintado */
+body[data-mode="ptap"] .result-box,
+body[data-mode="ptap"] .stopwatch {
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.16) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.32) !important;
+  border-radius: 12px !important;
+}
+
+body[data-mode="ptar"] .result-box,
+body[data-mode="ptar"] .stopwatch {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.32) !important;
+  border-radius: 12px !important;
+}
+
+body[data-mode="ptap"] .result-box .metric-chip__value,
+body[data-mode="ptap"] .result-box__main {
+  color: var(--accent-ptap) !important;
+}
+
+body[data-mode="ptar"] .result-box .metric-chip__value,
+body[data-mode="ptar"] .result-box__main {
+  color: var(--accent-ptar) !important;
+}
+
+.metric-chip,
+.combo-item,
+.imhoff-step,
+.risk-scale__item {
+  background-color: var(--bg-input) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 12px !important;
+  color: #e2e8f0 !important;
+}
+
+/* Controles segmentados y pestañas */
+.segmented,
+.tabs {
+  background-color: var(--bg-input) !important;
+  border: 1px solid var(--border-card) !important;
+  border-radius: 12px !important;
+}
+
+.segmented__btn,
+.tabs__btn {
+  color: var(--text-muted) !important;
+  border-radius: 9px !important;
+}
+
+body[data-mode="ptap"] .segmented__btn.is-active,
+body[data-mode="ptap"] .tabs__btn.is-active {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+body[data-mode="ptar"] .segmented__btn.is-active,
+body[data-mode="ptar"] .tabs__btn.is-active {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+/* Botones principales y secundarios */
+body[data-mode="ptap"] .btn--primary {
+  background-color: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+body[data-mode="ptar"] .btn--primary {
+  background-color: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.btn--outline,
+.btn--secondary,
+.btn-back,
+.btn-formula {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-input) !important;
+  color: var(--text-main) !important;
+  border-radius: 12px !important;
+}
+
+.formula-code {
+  background-color: var(--bg-input) !important;
+  color: var(--accent-ptap) !important;
+  border: 1px solid var(--border-card) !important;
+}
+
+.stopwatch__ring-track {
+  stroke: #1f2937 !important;
+}
+
+/* ==========================================================================
+   PULIDO VISUAL Y MICROINTERACCIONES DE BOTONES Y TARJETAS
+   ========================================================================== */
+
+/* Transiciones suaves para todos los elementos interactivos */
+.menu-card,
+.btn,
+.btn-back,
+.btn-formula,
+.segmented__btn,
+.tabs__btn,
+.mode-switch__btn,
+.stopwatch__btn {
+  transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, filter 0.15s ease !important;
+}
+
+/* Efecto táctil al presionar cualquier botón (feedback inmediato en móvil/PC) */
+.menu-card:active,
+.btn:active,
+.btn-back:active,
+.btn-formula:active,
+.segmented__btn:active,
+.tabs__btn:active,
+.mode-switch__btn:active,
+.stopwatch__btn:active {
+  transform: scale(0.975) !important;
+}
+
+/* Tarjetas del menú principal: brillo en el borde e ícono al interactuar */
+body[data-mode="ptap"] .menu-card:hover {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 6px 24px rgba(2, 132, 199, 0.18) !important;
+  transform: translateY(-2px);
+}
+
+body[data-mode="ptar"] .menu-card:hover {
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 6px 24px rgba(5, 150, 105, 0.18) !important;
+  transform: translateY(-2px);
+}
+
+body[data-mode="ptap"] .menu-card:hover .menu-card__icon {
+  background-color: rgba(56, 189, 248, 0.24) !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.35) !important;
+}
+
+body[data-mode="ptar"] .menu-card:hover .menu-card__icon {
+  background-color: rgba(52, 211, 153, 0.24) !important;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.35) !important;
+}
+
+/* Botones principales (.btn--primary): degradado luminoso + resplandor */
+body[data-mode="ptap"] .btn--primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  border: 1px solid rgba(125, 211, 252, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.3) !important;
+}
+
+body[data-mode="ptap"] .btn--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.45) !important;
+}
+
+body[data-mode="ptar"] .btn--primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border: 1px solid rgba(110, 231, 183, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3) !important;
+}
+
+body[data-mode="ptar"] .btn--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 22px rgba(52, 211, 153, 0.45) !important;
+}
+
+/* Botón del cronómetro en Aforo: color dinámico según estado (Listo / Midiendo / Detenido) */
+#aforo-stopwatch[data-sw-state="idle"] .stopwatch__btn {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.32) !important;
+}
+
+body[data-mode="ptar"] #aforo-stopwatch[data-sw-state="idle"] .stopwatch__btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.32) !important;
+}
+
+#aforo-stopwatch[data-sw-state="running"] .stopwatch__btn {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.38) !important;
+}
+
+#aforo-stopwatch[data-sw-state="stopped"] .stopwatch__btn {
+  background: #1e293b !important;
+  border: 1px solid #475569 !important;
+  color: #f8fafc !important;
+}
+
+/* Botones secundarios (.btn--outline, Volver, Fórmula) */
+.btn--outline:hover,
+.btn--secondary:hover,
+.btn-back:hover,
+.btn-formula:hover {
+  background-color: #192338 !important;
+  border-color: #475569 !important;
+}
+
+/* Botón Fórmula activo (abierto) */
+.btn-formula[aria-expanded="true"] {
+  border-color: #38bdf8 !important;
+  color: #38bdf8 !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+body[data-mode="ptar"] .btn-formula[aria-expanded="true"] {
+  border-color: #34d399 !important;
+  color: #34d399 !important;
+  background-color: rgba(52, 211, 153, 0.12) !important;
+}
+
+/* Botones de peligro (.btn--danger: Limpiar / Eliminar) */
+.btn--danger {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+  color: #f87171 !important;
+}
+
+.btn--danger:hover {
+  background-color: rgba(239, 68, 68, 0.22) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+}
+
+/* Controles segmentados y pestañas activas con degradado */
+body[data-mode="ptap"] .segmented__btn.is-active,
+body[data-mode="ptap"] .tabs__btn.is-active {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.28) !important;
+}
+
+body[data-mode="ptar"] .segmented__btn.is-active,
+body[data-mode="ptar"] .tabs__btn.is-active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.28) !important;
+}
+
+
+/* Quitar bordes internos, brillos y líneas en el addon de unidad (L, kg, etc.) */
+.input-unit {
+  background-color: #070b14 !important;
+  border: 1px solid #283548 !important;
+  box-shadow: none !important;
+}
+
+.input-unit input,
+.input-unit input:focus,
+.input-unit input:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.input-unit__addon {
+  background-color: #0d1322 !important;
+  border: none !important;
+  border-left: 1px solid #1f2937 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #94a3b8 !important;
+}
+
+
+/* Alto contraste en las opciones de bomba de 2 perillas (.combo-item) */
+.combo-item,
+.combo-item * {
+  color: #f8fafc !important;
+}
+
+body[data-mode="ptap"] .combo-item span:first-child {
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+}
+
+body[data-mode="ptar"] .combo-item span:first-child {
+  color: #34d399 !important;
+  font-weight: 700 !important;
+}

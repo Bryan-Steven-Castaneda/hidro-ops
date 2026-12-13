@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1E3A5F">
+  <meta name="theme-color" content="#0b1120">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="HidroOps">
@@ -52,7 +52,7 @@
 
       <div class="menu-grid">
         <button type="button" class="menu-card" data-nav="view-aforo">
-          <span class="menu-card__icon" aria-hidden="true">Q</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Aforo Volumétrico</span>
             <span class="menu-card__desc">Caudal en L/s, L/min y m³/h con cronómetro integrado.</span>
@@ -61,7 +61,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-dosificacion">
-          <span class="menu-card__icon" aria-hidden="true">D</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Dosificación Ramificada</span>
             <span class="menu-card__desc">Estandarización a 1 L, inyección y perillas de bomba.</span>
@@ -70,7 +70,7 @@
         </button>
 
           <button type="button" class="menu-card" data-nav="view-concentracion">
-          <span class="menu-card__icon" aria-hidden="true">C%</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Cálculo de Concentración</span>
             <span class="menu-card__desc">Concentración resultante (%, ppm, g/L) o preparación de mezcla objetivo.</span>
@@ -79,7 +79,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-recetario">
-          <span class="menu-card__icon" aria-hidden="true">R</span>
+        <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Recetario de Canecas</span>
             <span class="menu-card__desc">Recetas propias, escalado, químico disponible y relleno %.</span>
@@ -88,7 +88,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-autonomia">
-          <span class="menu-card__icon" aria-hidden="true">T</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Autonomía de Tanques</span>
             <span class="menu-card__desc">Horas restantes y hora exacta de agotamiento.</span>
@@ -96,8 +96,26 @@
           </span>
         </button>
 
+        <button type="button" class="menu-card" data-nav="view-curva-cloro">
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Curva de Cloro</span>
+            <span class="menu-card__desc">Punto de quiebre, demanda de cloro y dosis óptima (Res. 2115).</span>
+            <span class="menu-card__tag">Desinfección · PTAP</span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-card" data-nav="view-balance-car">
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span class="menu-card__body">
+            <span class="menu-card__title">Balance Captación y Producción</span>
+            <span class="menu-card__desc">Lectura de macromedidores, niveles de tanque y caudal medio CAR en L/s.</span>
+            <span class="menu-card__tag">Reporte CAR · PTAP</span>
+          </span>
+        </button>
+
         <button type="button" class="menu-card" data-nav="view-irca">
-          <span class="menu-card__icon" aria-hidden="true">%</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Índice IRCA e In Situ</span>
             <span class="menu-card__desc">Resolución 2115, semáforo de riesgo, conductividad y °C.</span>
@@ -106,7 +124,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-historico-ptap">
-          <span class="menu-card__icon" aria-hidden="true">H</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Histórico Local PTAP</span>
             <span class="menu-card__desc">Registros guardados y resumen rápido para copiar turno.</span>
@@ -127,7 +145,7 @@
 
       <div class="menu-grid">
         <button type="button" class="menu-card" data-nav="view-aforo">
-          <span class="menu-card__icon" aria-hidden="true">Q</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Aforo Volumétrico</span>
             <span class="menu-card__desc">Caudal en L/s, L/min y m³/h con cronómetro integrado.</span>
@@ -136,7 +154,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-dosificacion">
-          <span class="menu-card__icon" aria-hidden="true">D</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Dosificación Ramificada</span>
             <span class="menu-card__desc">Estandarización a 1 L, inyección y perillas de bomba.</span>
@@ -145,7 +163,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-concentracion">
-          <span class="menu-card__icon" aria-hidden="true">C%</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Cálculo de Concentración</span>
             <span class="menu-card__desc">Concentración resultante (%, ppm, g/L) o preparación de mezcla objetivo.</span>
@@ -154,7 +172,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-recetario">
-          <span class="menu-card__icon" aria-hidden="true">R</span>
+         <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Recetario de Canecas</span>
             <span class="menu-card__desc">Recetas propias, escalado, químico disponible y relleno %.</span>
@@ -163,7 +181,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-autonomia">
-          <span class="menu-card__icon" aria-hidden="true">T</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Autonomía de Tanques</span>
             <span class="menu-card__desc">Horas restantes y hora exacta de agotamiento.</span>
@@ -172,7 +190,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-remocion">
-          <span class="menu-card__icon" aria-hidden="true">Δ</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Eficiencia de Remoción</span>
             <span class="menu-card__desc">Porcentaje de remoción entre entrada y salida con barra visual.</span>
@@ -181,7 +199,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-vertimiento">
-          <span class="menu-card__icon" aria-hidden="true">V</span>
+        <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v7.4a2 2 0 0 1-.5 1.3L4 18a2 2 0 0 0 1.5 3h13a2 2 0 0 0 1.5-3l-5.5-6.3a2 2 0 0 1-.5-1.3V3"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Vertimiento y Proceso</span>
             <span class="menu-card__desc">Cono Imhoff guiado, OD bioreactor/salida, DQO, TDS y pH.</span>
@@ -190,7 +208,7 @@
         </button>
 
         <button type="button" class="menu-card" data-nav="view-historico-ptar">
-          <span class="menu-card__icon" aria-hidden="true">H</span>
+          <span class="menu-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
           <span class="menu-card__body">
             <span class="menu-card__title">Histórico Local PTAR</span>
             <span class="menu-card__desc">Registros guardados de PTAR y resumen de turno.</span>
@@ -478,11 +496,13 @@
               </div>
             </div>
           </div>
-          <!-- Aviso por sobrecapacidad de bomba -->
+         <!-- Aviso por sobrecapacidad de bomba con recomendación exacta -->
           <div id="dosis-alerta-concentracion" class="formula-box" hidden>
             <div class="formula-box__title">⚠ Capacidad de bomba insuficiente</div>
             <div class="formula-box__list">
-              <div>La inyección requerida supera el 100% de capacidad máxima de la bomba. Aumenta la concentración de la solución en la caneca para reducir el caudal necesario.</div>
+              <div id="dosis-alerta-texto">
+                La inyección requerida supera el 100% de la capacidad de la bomba.
+              </div>
               <button type="button" class="btn btn--primary btn--sm" data-nav="view-concentracion" style="margin-top: 8px;">
                 Ir a Cálculo de Concentración →
               </button>
@@ -903,6 +923,8 @@
       </div>
     </section>
 
+
+
     <!-- ====================================================================
          MÓDULO 5 PTAP: ÍNDICE IRCA Y PARÁMETROS IN SITU (RES. 2115)
          ==================================================================== -->
@@ -1064,6 +1086,306 @@ Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
     </section>
 
     <!-- ====================================================================
+         MÓDULO PTAP: CURVA DE CLORO (PUNTO DE QUIEBRE)
+         ==================================================================== -->
+    <section id="view-curva-cloro" class="view" aria-label="Curva de Cloro" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-curva-cloro" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Curva de Cloro (Punto de Quiebre)</h2>
+        <p class="module-subtitle">Ensayo de demanda de cloro para determinar el punto de quiebre y la dosis óptima en red.</p>
+      </div>
+
+      <div id="formula-curva-cloro" class="formula-box" hidden>
+        <div class="formula-box__title">Interpretación de la curva de cloración</div>
+        <div class="formula-box__list">
+          <div>1. <strong>Punto de quiebre:</strong> dosis mínima donde el cloro residual cae tras oxidar materia orgánica/amonio y vuelve a subir de forma lineal como cloro residual libre.</div>
+          <code class="formula-code">Demanda de Cloro (mg/L) = Dosis Aplicada - Cloro Residual Libre</code>
+          <div>2. <strong>Normativa Res. 2115:</strong> en red de distribución el cloro residual libre debe mantenerse entre <strong>0.3 y 2.0 mg/L</strong>.</div>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- Tabla de ensayos -->
+        <div class="card stack-md">
+          <div class="row-between">
+            <h3 class="card__title">Puntos de Ensayo (mg/L)</h3>
+            <div class="row-wrap">
+              <button type="button" id="btn-cloro-ejemplo" class="btn btn--outline btn--sm">Ejemplo</button>
+              <button type="button" id="btn-cloro-add" class="btn btn--primary btn--sm">+ Punto</button>
+            </div>
+          </div>
+
+          <div id="cloro-puntos-list" class="stack-sm"></div>
+        </div>
+
+        <!-- Gráfico SVG de la curva -->
+        <div class="card stack-md">
+          <div class="row-between">
+            <h3 class="card__title">Gráfico · Dosis vs. Residual</h3>
+            <span class="step-badge">Franja 0.3–2.0 mg/L</span>
+          </div>
+
+          <div id="cloro-svg-container" style="width: 100%; overflow-x: auto;"></div>
+        </div>
+
+        <!-- Resultados del análisis -->
+        <div class="result-box">
+          <div class="result-box__label">Dosis Óptima Recomendada (Res. 2115)</div>
+          <div id="cloro-dosis-optima" class="result-box__main tabular-nums">-- mg/L</div>
+          <div class="result-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">Punto de Quiebre</span>
+              <span id="cloro-quiebre-val" class="metric-chip__value tabular-nums">-- mg/L</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Demanda de Cloro</span>
+              <span id="cloro-demanda-val" class="metric-chip__value tabular-nums">-- mg/L</span>
+            </div>
+          </div>
+          <p id="cloro-nota" class="result-box__sub" style="margin-top: 8px;">
+            Ingresa al menos 3 puntos de ensayo (dosis creciente y residual medido) o pulsa "Ejemplo".
+          </p>
+        </div>
+
+        
+
+        <button type="button" id="btn-guardar-cloro" class="btn btn--primary btn--block">
+          Guardar curva en histórico PTAP
+        </button>
+      </div>
+    </section>
+
+
+<!-- ====================================================================
+         MÓDULO PTAP: BALANCE DE CAPTACIÓN Y PRODUCCIÓN (REPORTE CAR)
+         ==================================================================== -->
+    <section id="view-balance-car" class="view" aria-label="Balance de Captación y Producción CAR" hidden>
+      <div class="module-header">
+        <button type="button" class="btn-back" data-back-menu>← Volver al menú</button>
+        <button type="button" class="btn-formula" data-formula-toggle="formula-balance-car" aria-expanded="false">
+          𝑓(x) Fórmula
+        </button>
+      </div>
+
+      <div class="module-title-block">
+        <h2 class="module-title">Balance Captación y Producción (CAR)</h2>
+        <p class="module-subtitle">Registro por turno de horas, macromedidores y variación de tanque en L/s.</p>
+      </div>
+
+      <div id="formula-balance-car" class="formula-box" hidden>
+        <div class="formula-box__title">Fórmulas de balance por lectura de contadores</div>
+        <div class="formula-box__list">
+          <div>1. <strong>Captación y Distribución:</strong></div>
+          <code class="formula-code">Volumen (m³) = Lectura Final - Lectura Inicial</code>
+          <code class="formula-code">Caudal (L/s) = (Volumen m³ × 1000) / (Horas × 3600)</code>
+          <div>2. <strong>Balance de Agua Preparada Total:</strong></div>
+          <code class="formula-code">Variación Tanque (m³) = Tanque Final - Tanque Inicial</code>
+          <code class="formula-code">Volumen Preparado (m³) = Distribuido + Gasto Retrolavado + Variación Tanque</code>
+          <code class="formula-code">Caudal Producción (L/s) = (Volumen Preparado m³ × 1000) / (Horas Tratamiento × 3600)</code>
+          <code class="formula-code">Retrolavado (%) = (Gasto Retrolavado / Volumen Preparado) × 100</code>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <!-- 1. HORAS DE OPERACIÓN DEL TURNO -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">1. Horas de Operación del Turno</h3>
+            <span class="step-badge">Turno</span>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="car-horas-cap">
+              <span class="field__label">Horas Captación (h)</span>
+              <span class="input-unit">
+                <input id="car-horas-cap" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 8">
+                <span class="input-unit__addon">h</span>
+              </span>
+            </label>
+
+            <label class="field" for="car-horas-trat">
+              <span class="field__label">Horas Tratamiento (h)</span>
+              <span class="input-unit">
+                <input id="car-horas-trat" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 8">
+                <span class="input-unit__addon">h</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. CONTADOR CAPTACIÓN (AGUA CRUDA) -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">2. Contador Captación (Agua Cruda)</h3>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="car-cap-ini">
+              <span class="field__label">Lectura Inicial (m³)</span>
+              <span class="input-unit">
+                <input id="car-cap-ini" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 1420.5">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+
+            <label class="field" for="car-cap-fin">
+              <span class="field__label">Lectura Final (m³)</span>
+              <span class="input-unit">
+                <input id="car-cap-fin" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 1425.5">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="row-between">
+              <span class="result-box__sub" style="margin: 0;">Captado: <strong id="car-cap-vol" class="tabular-nums">0.00 m³</strong></span>
+              <span id="car-cap-ls" class="metric-chip__value tabular-nums">0.000 L/s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. CONTADOR DISTRIBUCIÓN A RED -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">3. Contador Distribución a Red</h3>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="car-red-ini">
+              <span class="field__label">Lectura Inicial (m³)</span>
+              <span class="input-unit">
+                <input id="car-red-ini" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 3850.0">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+
+            <label class="field" for="car-red-fin">
+              <span class="field__label">Lectura Final (m³)</span>
+              <span class="input-unit">
+                <input id="car-red-fin" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 3862.0">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="row-between">
+              <span class="result-box__sub" style="margin: 0;">Distribuido: <strong id="car-red-vol" class="tabular-nums">0.00 m³</strong></span>
+              <span id="car-red-ls" class="metric-chip__value tabular-nums">0.000 L/s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. CONTADOR RETROLAVADO / PURGAS -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">4. Contador Retrolavado / Purgas</h3>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="car-retro-ini">
+              <span class="field__label">Lectura Inicial (m³)</span>
+              <span class="input-unit">
+                <input id="car-retro-ini" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 210.2">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+
+            <label class="field" for="car-retro-fin">
+              <span class="field__label">Lectura Final (m³)</span>
+              <span class="input-unit">
+                <input id="car-retro-fin" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 211.7">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="row-between">
+              <span class="result-box__sub" style="margin: 0;">Gasto Retrolavado:</span>
+              <span id="car-retro-vol" class="metric-chip__value tabular-nums">0.00 m³</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. BALANCE DE TANQUE ALMACENAMIENTO -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">5. Balance de Tanque Almacenamiento</h3>
+          </div>
+
+          <div class="grid-2 grid-2--collapse">
+            <label class="field" for="car-tanque-ini">
+              <span class="field__label">Tanque Inicio (m³)</span>
+              <span class="input-unit">
+                <input id="car-tanque-ini" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 45.0">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+
+            <label class="field" for="car-tanque-fin">
+              <span class="field__label">Tanque Final (m³)</span>
+              <span class="input-unit">
+                <input id="car-tanque-fin" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej. 43.0">
+                <span class="input-unit__addon">m³</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="row-between">
+              <span class="result-box__sub" style="margin: 0;">Variación Tanque:</span>
+              <span id="car-tanque-var" class="metric-chip__value tabular-nums">0.00 m³</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN FINAL: AGUA PREPARADA TOTAL (CAR) -->
+        <div class="card stack-md">
+          <div class="card__header">
+            <h3 class="card__title">Agua Preparada Total (CAR)</h3>
+            <span id="car-pct-retrolavado" class="step-badge tabular-nums">Retrolavado: 0.0%</span>
+          </div>
+
+          <div class="result-metrics">
+            <div class="metric-chip">
+              <span class="metric-chip__label">Volumen Preparado</span>
+              <span id="car-prod-total" class="result-box__main tabular-nums" style="font-size: 1.35rem;">0.00 m³</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-chip__label">Caudal Producción</span>
+              <span id="car-prod-ls" class="result-box__main tabular-nums" style="font-size: 1.35rem;">0.000 L/s</span>
+            </div>
+          </div>
+
+          <!-- Alerta ÚNICAMENTE si el volumen preparado es negativo (< 0 m³) -->
+          <div id="car-alerta-negativo" class="formula-box" hidden>
+            <div class="formula-box__title">⚠ Volumen preparado negativo</div>
+            <div class="formula-box__list">
+              <div>El volumen preparado total es menor a 0 m³. Revisa las lecturas iniciales/finales de los contadores o del tanque.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <button type="button" id="btn-guardar-car" class="btn btn--primary btn--block">
+            Guardar en histórico PTAP
+          </button>
+          <button type="button" id="btn-copiar-car" class="btn btn--outline btn--block">
+            Copiar reporte CAR
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          MÓDULO 6 PTAP: HISTÓRICO LOCAL PTAP
          ==================================================================== -->
     <section id="view-historico-ptap" class="view" aria-label="Histórico Local PTAP" hidden>
@@ -1089,6 +1411,14 @@ Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
 
       <div class="stack-md">
         <div class="row-wrap">
+          <div class="row-wrap">
+          <button type="button" id="btn-exportar-json-ptap" class="btn btn--outline btn--sm" style="flex: 1;">
+            ⬇ Exportar respaldo (.json)
+          </button>
+          <button type="button" id="btn-importar-json-ptap" class="btn btn--outline btn--sm" style="flex: 1;">
+            ⬆ Restaurar respaldo (.json)
+          </button>
+        </div>
           <button type="button" id="btn-copiar-ptap" class="btn btn--primary" style="flex: 1;">
             Copiar resumen de turno
           </button>
@@ -1367,6 +1697,15 @@ Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
 
       <div class="stack-md">
         <div class="row-wrap">
+          
+        <div class="row-wrap">
+          <button type="button" id="btn-exportar-json-ptar" class="btn btn--outline btn--sm" style="flex: 1;">
+            ⬇ Exportar respaldo (.json)
+          </button>
+          <button type="button" id="btn-importar-json-ptar" class="btn btn--outline btn--sm" style="flex: 1;">
+            ⬆ Restaurar respaldo (.json)
+          </button>
+        </div>
           <button type="button" id="btn-copiar-ptar" class="btn btn--primary" style="flex: 1;">
             Copiar resumen de turno
           </button>
@@ -1384,6 +1723,7 @@ Hierro ≤ 0.3 mg/L (1.5 pts) · Manganeso ≤ 0.1 mg/L (1 pt)</code>
     </section>
 
   </main>
+  <input type="file" id="input-importar-json" accept=".json,application/json" hidden>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

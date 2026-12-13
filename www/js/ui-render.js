@@ -100,11 +100,25 @@
     panel1.hidden = isTwo;
     panel2.hidden = !isTwo;
 
-    var alertaConc = $('dosis-alerta-concentracion');
+ var alertaConc = $('dosis-alerta-concentracion');
+    var alertaTexto = $('dosis-alerta-texto');
     if (alertaConc) {
-      alertaConc.hidden = !(res && res.valid && res.excedeCapacidad);
+      var excede = Boolean(res && res.valid && res.excedeCapacidad);
+      alertaConc.hidden = !excede;
+
+      if (excede && alertaTexto && res.porcentajeTotal > 100) {
+        var factorExacto = res.porcentajeTotal / 100;
+        var pctSubirMin = Math.ceil((factorExacto - 1) * 100);
+        // Margen recomendado para que la bomba opere al ~85% sin forzarse
+        var factorHolgado = res.porcentajeTotal / 85;
+        var pctSubirHolgado = Math.ceil((factorHolgado - 1) * 100);
+
+        alertaTexto.innerHTML =
+          'La bomba está al <strong>' + fmt(res.porcentajeTotal, 1) + '%</strong> (supera su límite). ' +
+          'Sube la concentración de la solución al menos un <strong>+' + pctSubirMin + '%</strong> ' +
+          '(o aprox. <strong>+' + pctSubirHolgado + '%</strong> para que la bomba trabaje holgada al 85%).';
+      }
     }
-    
 
     if (!res || !res.valid) {
       res1p.textContent = '0.0 %';
